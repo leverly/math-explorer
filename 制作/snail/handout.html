@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>蜗牛爬井 · 实验单与教师提问页</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html{font:12pt/1.6 'PingFang SC','Microsoft YaHei',sans-serif;color:#16394c;-webkit-print-color-adjust:exact}
+body,h1,h2,h3,p,figure{margin:0}
+section{height:297mm;width:210mm;padding:13mm 16mm;position:relative;break-after:page}
+section:last-child{break-after:auto}
+header,footer,.pair,.marks,.summary,.row{display:flex;align-items:center;justify-content:space-between}
+header{font-size:10.5pt;color:#135e56;padding-bottom:3mm;border-bottom:1.8pt solid #167860}
+header b{font-size:12pt}
+header i,.num{background:#067761;color:white;text-align:center;display:inline-block;min-width:7mm;height:7mm;line-height:7mm;border-radius:50%;font-style:normal;font-weight:750;margin-right:1.6mm}
+header i{background:#ffd464;color:#5d3813}
+h1{font-size:24pt;line-height:1.25;letter-spacing:.04em;margin-bottom:2mm}
+h2{font-size:14.2pt;margin:5.2mm 0 1.6mm;color:#104942}
+h3{font-size:11.6pt;color:#07594c}
+footer{font-size:9.8pt;position:absolute;bottom:10mm;left:16mm;right:16mm;color:#54716b;border-top:1px solid #b7d6ca;padding-top:2.5mm}
+.hero{padding:5mm 0 1mm;display:flex;align-items:center;justify-content:space-between}
+.hero p{font-size:11.7pt}
+.hero svg{width:50mm}
+b{font-weight:760}
+.line{display:inline-block;width:13mm;border-bottom:1px solid #4c7472;margin:0 1mm;vertical-align:baseline}
+.long{width:26mm}
+p{line-height:1.7}
+.green,.warm{background:#edf8f4;border-radius:3mm;padding:3mm 4mm;margin-top:2.5mm}
+.write{height:9mm;border-bottom:1px solid #adc3c2;display:inline-block;flex:1;margin-left:3mm}
+.row{gap:3mm}
+.check{border-left:3px solid #efb625;padding-left:4mm;margin-top:2.5mm}
+.check p{font-size:11.4pt}
+table{border-collapse:collapse;width:100%;font-size:11pt;margin-top:2.5mm}
+td,th{border:1px solid #bdd5cc;padding:1.35mm;text-align:center}
+th{background:#ecf6f1;color:#084d40}
+.sml{font-size:10.5pt;color:#456158}
+.teacher .hero{padding-bottom:1.7mm}
+.teacher .hero p{font-size:11.3pt}
+.teacher .green{margin-top:1mm}
+.teacher h2{margin:4mm 0 1.5mm}
+.teacher .item{display:grid;grid-template-columns:35mm auto;gap:3.5mm;padding:2.7mm 0;border-bottom:1px solid #c0dcd2}
+.item p{font-size:11pt}
+.item h3{font-size:12pt}.item aside{font-size:10pt;color:#396661}
+.item p b{font-size:11.5pt}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.cols p,.teacher .warm,.teacher .green,.teacher .green p{font-size:11pt}
+.teacher .green p,.teacher .warm p{line-height:1.62}
+section{padding-top:10mm}
+.hero,.teacher .hero{padding:3.8mm 0 0}
+.hero svg{width:43mm}
+h2,.teacher h2{margin:3.25mm 0 1mm}
+.warm{background:#fff5d4}
+.green,.warm{padding:2mm 3.5mm;margin-top:2mm}
+td,th{padding:1mm}
+.hero svg{height:29mm;width:43mm}
+.student td{height:10mm}
+.sketch{display:flex;gap:5mm;margin-top:2mm}
+.sketch div{flex:1;padding:2mm 4mm;height:18mm;background:#f1f9f4;border:1.1pt dashed #80b6a3;border-radius:3mm;font-size:10.5pt;color:#2b6053}
+.student .green p,.student .warm p{font-size:11.5pt;line-height:1.92}
+.student .row{font-size:11.5pt}
+.student td{height:9.5mm}
+.hero svg{width:36mm;height:25mm}
+.student .row{margin-top:2mm}
+.pencil{display:flex;gap:6mm;align-items:center}
+.pencil table{flex:1}
+.scale{width:48mm;display:grid;grid-template-columns:7mm auto;font-size:10pt;margin-top:3mm;background:#f0f8f3;padding:2mm 4mm 2mm 2mm;border-radius:2mm}
+.scale span{height:8mm;display:flex;align-items:center;justify-content:center}
+.scale i{border-bottom:1px dashed #7c998b;height:4mm}
+.scale i:first-of-type{border-bottom:2px solid #146555}
+.student .green p,.student .warm p{line-height:1.8}
+.teacher .item{padding:2.5mm 0}
+</style>
+<body>
+<section class="student">
+<header><b><i>4</i>数学探险号　·　二年级</b>班级 <span class="line long"></span> 姓名 <span class="line long"></span></header>
+<div class="hero"><div><h1>蜗牛爬井</h1><p>井深 7 米。清晨，小蜗牛从井底出发。</p><p>白天爬 3 米。如果还在井里，夜晚会滑下 2 米。</p></div><svg viewBox="-87 -115 174 125"><use href="art.svg#snail"/></svg></div>
+<h2><span class="num">1</span> 猜一猜</h2>
+<p>我猜，小蜗牛第 <span class="line"></span> 天能爬出井口。</p>
+<h2><span class="num">2</span> 一边爬，一边记</h2>
+<p>填出离井底的高度。没有发生的那一步，画“—”。在右边画出第一天的路。</p>
+<div class="pencil"><table>
+<tr><th>哪一天</th><th>早上出发（米）</th><th>白天爬到（米）</th><th>夜晚滑到（米）</th></tr>
+<tr><td>第 1 天</td><td>0</td><td></td><td></td></tr>
+<tr><td>第 2 天</td><td></td><td></td><td></td></tr>
+<tr><td>第 3 天</td><td></td><td></td><td></td></tr>
+<tr><td>第 4 天</td><td></td><td></td><td></td></tr>
+<tr><td>第 5 天</td><td></td><td></td><td></td></tr>
+<tr><td>第 6 天</td><td></td><td></td><td></td></tr>
+<tr><td>第 7 天</td><td></td><td></td><td></td></tr>
+</table>
+<div class="scale"><span>7</span><i></i><span>6</span><i></i><span>5</span><i></i><span>4</span><i></i><span>3</span><i></i><span>2</span><i></i><span>1</span><i></i><span>0</span><i></i></div></div>
+<div class="row">我数了数，爬了 <span class="line"></span> 次，滑了 <span class="line"></span> 次。为什么？<span class="write"></span></div>
+<h2><span class="num">3</span> 换一口井，比一比</h2>
+<p>第 5 天白天都爬到 7 米。圈一圈，晚上还要往下滑吗？</p>
+<div class="green"><p>井深 7 米　　滑 ／ 不滑　　　　 井深 8 米　　滑 ／ 不滑</p></div>
+<h2><span class="num">4</span> 回到 7 米井，算一算</h2>
+<p>一天一夜升高　3 − 2 ＝ <span class="line"></span> 米　　　最后一个白天爬 <span class="line"></span> 米。</p>
+<p>前面升高　7 − 3 ＝ <span class="line"></span> 米　　　　　一共 <span class="line"></span> ＋ 1 ＝ <span class="line"></span> 天。</p>
+<h2><span class="num">5</span> 挑战花茎</h2>
+<p>花茎有 9 格。白天最多爬 4 格，没到花顶，夜里就滑 2 格。</p>
+<div class="warm"><p>第 <span class="line"></span> 天到花顶，最后一个白天只要爬 <span class="line"></span> 格。</p></div>
+<footer>花园小井　·　学生实验单 <span>1 / 2</span></footer></section>
+<section class="teacher">
+<header><b><i>4</i>数学探险号　·　二年级</b>教师提问页　｜　建议 10–15 分钟</header>
+<div class="hero"><div><h1>什么时候该停？</h1><p>让孩子先指出井口，再用手指跟着黄箭头走。</p><p>目标是说清最后一天为什么只爬不滑。</p></div><svg viewBox="-87 -115 174 125"><use href="art.svg#snail"/></svg></div>
+<div class="green"><p><b>先听想法。</b> 如果孩子猜 7 天，把这个数写下来。请他操作到第 4 晚，问“明天早上从几米开始？还要爬几米就能出去？”</p></div>
+<h2>六步带课</h2>
+<div class="item"><div><h3>1　真实情境</h3><aside>找起点和终点</aside></div><p><b>0 米和 7 米各在哪儿？</b> 点“看白天”“看夜晚”。请孩子画两支箭头，从 0 到 3，再从 3 到 1。</p></div>
+<div class="item"><div><h3>2　大胆猜想</h3><aside>先不判对错</aside></div><p><b>你猜第几天能到？你是怎么想的？</b> 选一个天数或填入自己的猜想。操作后回头比一比。</p></div>
+<div class="item"><div><h3>3　亲手操作</h3><aside>一爬一滑，逐格记</aside></div><p><b>什么时候开始下一天？</b> 夜晚停在哪儿，第二天就从哪儿出发。每次爬完先停一下，请孩子决定接下来做什么。</p></div>
+<div class="item"><div><h3>4　发现规律</h3><aside>只改井深</aside></div><p><b>同样爬到 7 米，为什么结果不同？</b> 7 米井已到井口，不滑。8 米井还差 1 米，当晚滑到 5 米，第 6 天到井口。</p></div>
+<div class="item"><div><h3>5　列出算式</h3><aside>让孩子指着色条说</aside></div><p>绿色每段是 3 − 2 ＝ 1（米）。留出最后的黄色 3 米，前面要升高 7 − 3 ＝ 4（米），用 4 天 4 夜。再加 1 个白天，共 5 天。</p></div>
+<div class="item"><div><h3>6　迁移挑战</h3><aside>最后不一定爬满</aside></div><p><b>井深 3 米呢？</b> 第 1 天就到。<b>9 格花茎呢？</b> 前三晚分别在第 2、4、6 格。第 4 天只爬 3 格就到了。引导孩子画图或列表。</p></div>
+<h2>7 米井的实验记录</h2>
+<table><tr><th>高度（米）</th><th>第 1 天</th><th>第 2 天</th><th>第 3 天</th><th>第 4 天</th><th>第 5 天</th></tr>
+<tr><td>早上出发</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+<tr><td>白天爬到</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7，出井</td></tr>
+<tr><td>夜晚滑到</td><td>1</td><td>2</td><td>3</td><td>4</td><td>—</td></tr></table>
+<div class="warm"><p><b>出口提问</b>　爬了 5 次，为什么只滑了 4 次？请孩子指着表中最后一格说理由。</p><p><b>自由实验</b>　井深 7 米，白天爬 2 米，夜里滑 2 米。试一试，每天醒来在哪里？</p></div>
+<footer>花园小井　·　教师提问与答案 <span>2 / 2</span></footer></section></body></html>
