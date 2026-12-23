@@ -1,3 +1,4 @@
+import {homeLink} from '../course-home'
 import {setup} from './scene'
 import {overlay} from './overlay'
 import {icon} from './icons'
@@ -195,7 +196,7 @@ function show(phase){
   break
  case 'ticket':{
   const n=record.complete.length
-  ui(n===6?'六站通关，<em>小小计时员！</em>':'完成了<em>'+n+' / 6 站</em>',record.measured?comparison():'先定起点和终点，再跟着同一个点量路程。',row(group('pass',group('stub',icon('train'),'<b>云谷站</b>'),group('passInfo','<b>过桥 20 秒　穿隧道 18 秒</b><small>全车都在桥上 10 秒'+(P?'　·　最初猜测 '+P+' 秒':'')+'</small>'),group('stamp',n===6?'全程通关':'挑战成功')),act(filmBtn(),btn('review',n<6?'继续闯关':Object.keys(record.errors).length?'易错重练':'再上一次','redo'),btn('lab','自由实验','flask','primary'))),'finish')
+  ui(n===6?'六站通关，<em>小小计时员！</em>':'完成了<em>'+n+' / 6 站</em>',record.measured?comparison():'先定起点和终点，再跟着同一个点量路程。',row(group('pass',group('stub',icon('train'),'<b>云谷站</b>'),group('passInfo','<b>过桥 20 秒　穿隧道 18 秒</b><small>全车都在桥上 10 秒'+(P?'　·　最初猜测 '+P+' 秒':'')+'</small>'),group('stamp',n===6?'全程通关':'挑战成功')),act(filmBtn(),btn('review',n<6?'继续闯关':Object.keys(record.errors).length?'易错重练':'再上一次','redo'),btn('lab','自由实验','flask','primary'),homeLink('btn'))),'finish')
   break}
  case 'lab':case 'labEnd':{
   const end=phase==='labEnd',t=(s.B+s.L)/s.V,round=+t.toFixed(2)

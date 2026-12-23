@@ -1,3 +1,4 @@
+import {homeLink} from '../course-home'
 import {well,small,deep,vine,trace} from './model'
 import {paint} from './scene'
 import {icon} from './icons'
@@ -130,7 +131,7 @@ function render(read=false){
   if(!phase)show('只有 3 米，<em>第几天</em>出井？','第一关。白天爬 3 米，够到井口吗？','short',note('换一口浅井'),choice(['第 1 天','第 2 天','第 3 天']))
   if(phase==='passed')show('第 1 天就<em>爬出来了</em>！','从井底爬 3 米，正好到井口。','again',note('一次就够了！'),next('去爬花茎'))
   if(phase==='flower')show('第几天能<em>爬到花顶</em>？',m.end?'已经到花顶了。数一数，爬了几个白天？':'第二关。白天最多爬 4 格，夜里滑 2 格。','stem',where,(m.end?btn('reset','重走','pale','redo'):btn('move',k%2?'滑一滑':'爬一爬','pale'))+answer('到达花顶的天数')+btn('submit','验证','primary'))
-  if(phase==='end')show('第 <em>4</em> 天，到花顶啦！','从第 6 格再爬 3 格就到了，最后一天不用爬满 4 格。','finish',note('挑战成功！','每天爬完先看一看，到了就停。'),btn('restart','再探险','pale','redo')+btn('film','动画回顾','primary','play'))
+  if(phase==='end')show('第 <em>4</em> 天，到花顶啦！','从第 6 格再爬 3 格就到了，最后一天不用爬满 4 格。','finish',note('挑战成功！','每天爬完先看一看，到了就停。'),btn('restart','再探险','pale','redo')+btn('film','动画回顾','primary','play')+homeLink('pale'))
  }
  if(!step){
   const params=[['depth','井深',1,12],['up','白天爬',1,5],['down','晚上滑',0,5]]

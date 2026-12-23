@@ -1,3 +1,4 @@
+import {homeLink} from '../course-home'
 import {setup} from './scene'
 import {icon} from './icons'
 import {arm,speak,stop,fx,prefs,toggle} from './audio'
@@ -252,7 +253,7 @@ function finish(){
  '<div class="award">'+toy('cow')+'<div class="medal">'+icon('star')+'牧场小专家</div>'+toy('caramel')+'</div>',
  '每天实际减少的量，等于每天用掉的量减去新增的量。','finish',
  group(note('已完成 '+rec.done.size+' / 6 站',missed.length?'可重练 · '+missed.map(i=>steps[i]).join('、'):'试试自由实验，让草既不变多也不变少。'),
- group(toolbar('film',icon('play')+' 动画回顾','pale'),btn,next(all?'再探险':'补完课堂','again'))))
+ group(toolbar('film',icon('play')+' 动画回顾','pale'),btn,next(all?'再探险':'补完课堂','again'),homeLink('pale'))))
 }
 function render(){
  switch(s.p){

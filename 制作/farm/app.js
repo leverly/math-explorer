@@ -1,3 +1,4 @@
+import {homeLink} from '../course-home'
 import {setup} from './scene'
 import {icon} from './icons'
 import {arm,speak,stop,fx,prefs,toggle} from './audio'
@@ -195,7 +196,7 @@ function render(){
  case 'end':{
   const n=rec.done.length,miss=stages.findIndex((_,i)=>!rec.done.includes(i))
   let title=n===6?'六站通关，农场小侦探！':'完成了 '+n+' / 6 站'
-  show(title,box('先假设   ·   找差额   ·   算每次的差','facts'),'<div class="award">'+toy('hen')+'<div class="medal">'+icon('star')+'<b>农场小侦探</b></div>'+toy('rabbit')+'</div>',rec.guess===null?'你能再想出一道用同样方法解的题吗？':`最初猜了 ${rec.guess} 只兔。现在你能解释为什么是 5 只了！`,'finish',group(note('鸡兔同笼 · 探险记录','8 个头，26 只脚　|　鸡 3 只，兔 5 只'),group(filmBtn(),rec.trouble.length?toolbar('review','易错重练','pale'):'',next(miss<0?'再上一遍':'继续闯关','again'))),'end');break
+  show(title,box('先假设   ·   找差额   ·   算每次的差','facts'),'<div class="award">'+toy('hen')+'<div class="medal">'+icon('star')+'<b>农场小侦探</b></div>'+toy('rabbit')+'</div>',rec.guess===null?'你能再想出一道用同样方法解的题吗？':`最初猜了 ${rec.guess} 只兔。现在你能解释为什么是 5 只了！`,'finish',group(note('鸡兔同笼 · 探险记录','8 个头，26 只脚　|　鸡 3 只，兔 5 只'),group(filmBtn(),rec.trouble.length?toolbar('review','易错重练','pale'):'',next(miss<0?'再上一遍':'继续闯关','again'),homeLink('pale'))),'end');break
  }
  }
 }
