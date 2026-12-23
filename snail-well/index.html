@@ -59,7 +59,7 @@ em:after{content:'';position:absolute;z-index:-1;left:-2%;bottom:.038em;width:10
 #deck{padding:clamp(16px,2.4vh,30px) clamp(22px,2.34vw,42px);background:linear-gradient(#fffffc,#f5fffa);border:3px solid #fff;border-radius:30px;box-shadow:0 6px 0 #3175542e,0 14px 33px #234e382b;position:relative}
 .group{justify-content:space-between;gap:13px}
 .group>.group{justify-content:center}
-#deck button{min-height:clamp(48px,6.4vh,68px);font-size:clamp(17px,1.46vw,22px);padding:0 clamp(14px,1.65vw,28px)}
+#deck :is(button,.home-link){min-height:clamp(48px,6.4vh,68px);font-size:clamp(17px,1.46vw,22px);padding:0 clamp(14px,1.65vw,28px)}
 .primary{background:linear-gradient(#ffdc56,#ffbd20);box-shadow:0 5px 0 #dd8f12,0 8px 13px #edb53638,inset 0 2px 1px #ffec7c;color:#4c3405;text-shadow:0 1px #ffec94}
 .pale{background:#e2f5ee;color:#085846;box-shadow:0 4px 0 #bddece;border:1px solid #c9ebdd}
 .note{display:grid;gap:4px}
@@ -116,7 +116,7 @@ dialog button{font-size:29px}
  .tools #lab span{display:none}.tools #lab{width:48px;padding:0}
  nav button{padding:0 .6vw;font-size:14px}
  #dock{width:92vw}
- #deck button{padding-inline:1.23vw}
+ #deck :is(button,.home-link){padding-inline:1.23vw}
 }
 @media(max-width:1010px){
  header{gap:6px;padding:10px 1.4vw 0}.brand small{font-size:10px}.brand strong{font-size:19px}.brand{gap:5px}
@@ -126,7 +126,7 @@ dialog button{font-size:29px}
  #deck{padding:12px 16px 15px;border-radius:23px}
  .note span{font-size:13px}.note b{font-size:17px}
  #dock{width:95vw}
- #deck button{font-size:16px}
+ #deck :is(button,.home-link){font-size:16px}
  body[data-step="2"] .note{display:none}
  body[data-step="2"] .controls{width:100%}
 }
@@ -147,7 +147,7 @@ dialog button{font-size:29px}
  .talk{gap:6px;margin-left:0}
  #deck>.group{flex-direction:column;gap:10px}
  .note{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
- #deck button{padding-inline:2.7vw}
+ #deck :is(button,.home-link){padding-inline:2.7vw}
  #sliders{gap:4vw}input[type=range]{width:23vw}
  #deck{padding:12px 8px 16px}
  #deck .controls{flex-wrap:wrap;gap:10px}
@@ -155,7 +155,7 @@ dialog button{font-size:29px}
  .brand small{letter-spacing:2px}
 }
 @media(max-width:570px){
- #deck button{min-height:45px;padding:0 3.4vw;font-size:clamp(14px,4vw,17px);border-radius:14px}
+ #deck :is(button,.home-link){min-height:45px;padding:0 3.4vw;font-size:clamp(14px,4vw,17px);border-radius:14px}
  #deck .controls{gap:10px 2.3vw}
  .note span{display:none}
  #deck label{font-size:16px;gap:4px}
@@ -184,7 +184,7 @@ dialog button{font-size:29px}
  #hint{padding:5px 12px;font-size:13px}
  #deck>.group{flex-direction:row}
  #deck{padding:7px 10px 10px}
- #deck button{min-height:34px;font-size:13px;padding-inline:10px}
+ #deck :is(button,.home-link){min-height:34px;font-size:13px;padding-inline:10px}
  #sliders{gap:6px}#sliders input{width:12vw;height:18px}
  #sliders label,.note b{font-size:13px}
  #deck input{font-size:14px}
@@ -202,7 +202,7 @@ dialog button{font-size:29px}
  .brand{gap:3px}
  #facts .pill{padding:5px 7px;font-size:12px}
  h1{font-size:5.3vw}
- #deck button{padding-inline:2.8vw}
+ #deck :is(button,.home-link){padding-inline:2.8vw}
 }
 @media(max-width:570px) and (max-height:710px){
  main{min-height:560px;padding-bottom:9px}
@@ -212,7 +212,7 @@ dialog button{font-size:29px}
  #facts{margin-top:3px}
  #deck{padding:7px 6px 11px}
  #deck>.group{gap:6px}
- #deck button{min-height:38px}
+ #deck :is(button,.home-link){min-height:38px}
  #fox{width:42px}
  #hint{padding:6px 9px;font-size:13px}
  .note b{font-size:15px}
@@ -238,6 +238,10 @@ dialog button{font-size:29px}
 body[data-step="4"] #deck .note{min-height:3.1em;align-content:center}
 @media(max-width:850px){body[data-step="4"] #deck .note{min-height:1.6em}}
 @media(max-width:570px){body[data-step="4"] .talk{min-height:53px}}
+
+.home-link{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;border-radius:18px;text-decoration:none;font-weight:800}
+.home-link:focus-visible{outline:4px solid #0b689f;outline-offset:3px}
+.home-link:hover{filter:brightness(1.05)}
 </style>
 </head>
 <body>

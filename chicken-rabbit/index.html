@@ -79,7 +79,7 @@ em:after{content:'';position:absolute;z-index:-1;left:-2%;bottom:.038em;width:10
 #deck{padding:clamp(16px,2.4vh,30px) clamp(22px,2.34vw,42px);background:linear-gradient(#fffffc,#f5fffa);border:3px solid #fff;border-radius:30px;box-shadow:0 6px 0 #3175542e,0 14px 33px #234e382b;position:relative}
 .group{justify-content:space-between;gap:13px}
 .group>.group{justify-content:center}
-#deck button{min-height:clamp(48px,6.4vh,68px);font-size:clamp(17px,1.46vw,22px);padding:0 clamp(14px,1.65vw,28px)}
+#deck :is(button,.home-link){min-height:clamp(48px,6.4vh,68px);font-size:clamp(17px,1.46vw,22px);padding:0 clamp(14px,1.65vw,28px)}
 .primary{background:linear-gradient(#ffdc56,#ffbd20);box-shadow:0 5px 0 #dd8f12,0 8px 13px #edb53638,inset 0 2px 1px #ffec7c;color:#4c3405;text-shadow:0 1px #ffec94}
 .pale{background:#e2f5ee;color:#085846;box-shadow:0 4px 0 #bddece;border:1px solid #c9ebdd}
 .note{display:grid;gap:4px}
@@ -121,7 +121,7 @@ input{color:var(--dark);font:inherit;font-size:1.24em;background:#e9f7f0;border-
 #deck input[type=range]{width:100%;height:22px;grid-column:1/-1;margin:0}
 #deck label:has([type=range]){display:grid;grid-template-columns:1fr auto;gap:5px;width:min(13vw,174px)}
 #deck label b{color:var(--green)}
-body[data-phase=lab] #deck button{font-size:16px;padding:0 14px}
+body[data-phase=lab] #deck :is(button,.home-link){font-size:16px;padding:0 14px}
 .award{height:80%;width:min(860px,84vw);justify-content:space-around;gap:4vw}
 .award .toy{height:88%;width:28%}
 .medal{flex:none;flex-direction:column;gap:5px;color:#79421b;background:linear-gradient(#fff09a,#ffb625);border-radius:50%;justify-content:center;border:6px solid #fff8cf;box-shadow:inset 0 0 0 6px #ffa300,0 6px 0 #b27529;width:min(23vw,59cqh);aspect-ratio:1;z-index:3;font-size:min(2.1vw,6cqh)}
@@ -141,18 +141,18 @@ button:active:not(:disabled):not(.slot):not(.figure){filter:brightness(.96)}
  #dock{width:88vw}
  #deck .group{gap:10px}
  .tally{font-size:19px}
- #deck button{padding:0 14px}
+ #deck :is(button,.home-link){padding:0 14px}
  #deck{padding:16px 20px}
 }
 @media(max-width:1100px){
  .tools #lab span{display:none}.tools #lab{padding:0;width:43px}
  header{padding-inline:14px;gap:6px}
  nav button{padding:0 7px;font-size:14px}
- #deck button{font-size:16px}
+ #deck :is(button,.home-link){font-size:16px}
  #deck .note b{font-size:18px}
  .grid:not(.large){height:min(78%,28vw)}
  #deck{padding:14px 16px}
- body[data-phase=lab] #deck button{font-size:14px;padding:0 10px}
+ body[data-phase=lab] #deck :is(button,.home-link){font-size:14px;padding:0 10px}
  #dock{width:min(94vw,950px)}
 }
 @media(max-width:960px) and (min-height:551px){
@@ -220,11 +220,11 @@ button:active:not(:disabled):not(.slot):not(.figure){filter:brightness(.96)}
  #deck .group>.group{gap:8px}
  #deck .note{text-align:center;gap:2px}
  #deck .note b{font-size:16px}.note span{font-size:13px}
- #deck button,body[data-phase=lab] #deck button{padding:0 clamp(8px,3.2vw,20px);min-height:44px;font-size:clamp(13px,3.65vw,17px);border-radius:14px}
+ #deck :is(button,.home-link),body[data-phase=lab] #deck button{padding:0 clamp(8px,3.2vw,20px);min-height:44px;font-size:clamp(13px,3.65vw,17px);border-radius:14px}
  #deck label{font-size:15px;gap:5px}
  #deck label input{width:2.65em;height:1.96em}
  #deck label:has([type=range]){width:35vw;gap:1px}
- body[data-phase=lab] #deck button{font-size:13px;padding:0 8px}
+ body[data-phase=lab] #deck :is(button,.home-link){font-size:13px;padding:0 8px}
  .tally{font-size:17px}
  #facts .tally{font-size:14px;padding:4px 13px}
  body[data-phase=lab] #topic{padding-top:9px}
@@ -237,12 +237,12 @@ button:active:not(:disabled):not(.slot):not(.figure){filter:brightness(.96)}
  .award{width:93vw;gap:2vw}
  .award .toy{width:26%;height:57%}
  .medal{width:33vw;font-size:3.7vw;border-width:4px}
- body[data-phase=end] #deck button{padding-inline:8px;font-size:13px}
- body[data-phase=guess] #deck button{padding-inline:8px;font-size:13px}
+ body[data-phase=end] #deck :is(button,.home-link){padding-inline:8px;font-size:13px}
+ body[data-phase=guess] #deck :is(button,.home-link){padding-inline:8px;font-size:13px}
 }
 @media(max-width:380px) and (min-height:551px){
  .talk{margin-left:0}#hint{font-size:13px}
- #deck button,body[data-phase=guess] #deck button,body[data-phase=end] #deck button,body[data-phase=lab] #deck button{font-size:12px;padding-inline:6px}
+ #deck button,body[data-phase=guess] #deck button,body[data-phase=end] #deck :is(button,.home-link),body[data-phase=lab] #deck button{font-size:12px;padding-inline:6px}
  #deck .group>.group{gap:5px}
  .note span{font-size:12px}
  .figure .pill{font-size:12px;padding:5px 7px}
@@ -273,7 +273,7 @@ button:active:not(:disabled):not(.slot):not(.figure){filter:brightness(.96)}
  #deck .note{gap:0}
  #deck .note b,.tally{font-size:14px}
  #deck .note span{font-size:11px}
- #deck button,body[data-phase=lab] #deck button{font-size:13px;padding:0 10px;min-height:36px;border-radius:12px}
+ #deck :is(button,.home-link),body[data-phase=lab] #deck button{font-size:13px;padding:0 10px;min-height:36px;border-radius:12px}
  #deck label{font-size:13px;gap:4px}
  #deck .group,.talk{gap:6px}
  .print{flex-direction:row;min-height:27px;font-size:12px;padding:3px 5px;border-radius:12px}
@@ -287,7 +287,7 @@ button:active:not(:disabled):not(.slot):not(.figure){filter:brightness(.96)}
 }
 @media(max-height:550px) and (max-width:705px){
  header .brand div,.tools button[data-act=full]{display:none}
- #deck button,body[data-phase=lab] #deck button{font-size:11px;padding:0 6px}
+ #deck :is(button,.home-link),body[data-phase=lab] #deck button{font-size:11px;padding:0 6px}
  #deck .note span{font-size:10px}
  #deck label{font-size:11px}#deck label:has([type=range]){gap:0}
 }
@@ -308,6 +308,11 @@ button:active:not(:disabled):not(.slot):not(.figure){filter:brightness(.96)}
 .picked .tick{animation:pop-in .26s ease-out}
 @keyframes pop-in{from{transform:scale(.55)}to{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.delta{display:none}}
+
+.home-link{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;border-radius:18px;text-decoration:none;font-weight:800}
+.home-link:focus-visible{outline:4px solid #0b689f;outline-offset:3px}
+.home-link:hover{filter:brightness(1.05)}
+#deck .group:has(> .home-link){flex-wrap:wrap}
 </style>
 </head>
 <body>
