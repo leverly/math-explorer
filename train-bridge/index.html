@@ -493,6 +493,86 @@ video{display:block;width:100%;aspect-ratio:16/9;background:#112d51}
 #deck.ticket .actions{flex:0 1 auto;flex-wrap:wrap}
 #deck.ticket .home-link{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none}
 #deck.ticket .home-link:focus-visible{outline:4px solid #ff9a1d;outline-offset:4px}
+
+.cast{width:76px;flex:none;filter:drop-shadow(0 2px 0 #15385626)}
+.witness,.statements,.dialogue,.movieControls,.watch,.who,.reel{display:flex;align-items:center}
+.witness,.dialogue,.movieControls{gap:12px}
+.statements{justify-content:space-around;gap:24px;flex:1}
+.who{gap:7px;color:#125eaa;font-size:15px;font-weight:800;margin-bottom:4px}
+.crew .who{color:#006d62}
+.witness strong,.dialogue strong{font-size:21px;line-height:1.38}
+.witness strong{white-space:nowrap}
+.statements>b{font:900 italic 26px system-ui;color:#d85b19;transform:rotate(8deg)}
+#lesson[data-phase="intro"] #above,#lesson[data-phase="intro"] .listen{display:none}
+#lesson[data-phase="intro"] #facts{padding:0;border:0;background:none;box-shadow:none}
+.watch{gap:10px;background:#132f4e;color:#fff;box-shadow:0 4px 0 #19375240;border:2px solid #fff;border-radius:20px;padding:6px 20px;font-size:17px;font-weight:800}
+.watch output{font:800 32px/1.2 ui-monospace,monospace;color:#ffdc56}
+.watch small{font-size:14px;color:#c5ebff}
+.watch.alert output{color:#ff9979}
+.dialogue{flex:1}
+.dialogue .cast{width:100px}
+#deck .movieControls .btn{font-size:17px;padding:0 16px;min-height:46px}
+#deck .movieControls .icon{width:46px;padding:0}
+.reel{gap:5px;margin:10px auto 0}
+.reel i{background:#d7e6f2;height:5px;border-radius:10px;flex:1}
+.reel .seen{background:#137acb}
+.reel .now{background:#ffb613}
+#lesson .speaker #fox{display:none}
+#guide .cast{position:absolute;bottom:-13px;width:86px}
+#guide.speaker #hint:before{content:attr(data-role);font-size:.86em;font-weight:850;color:#1366ad;padding-right:.65em}
+#guide.crew #hint:before{color:#00766f}
+@media(min-width:741px) and (max-width:1060px){
+ .statements{gap:8px}.witness{gap:6px}.cast{width:59px}
+ .witness strong,.dialogue strong{font-size:17px}
+ .dialogue .cast{width:76px}
+ #deck .movieControls .btn{font-size:15px;padding:0 10px}
+}
+@media(max-width:740px){
+ .statements{flex:0 0 100%;gap:4px}.witness{flex-direction:column;gap:1px;text-align:center}
+ .witness .who{justify-content:center;font-size:12px;margin:0}
+ .witness strong{font-size:15px}.cast{width:60px}
+ .dialogue{flex:0 0 100%;gap:8px;min-height:84px}
+ .dialogue strong{font-size:16px}.dialogue .cast{width:68px}
+ #guide .cast{width:61px;bottom:-8px}
+ .movieControls{gap:7px}
+ .watch{font-size:14px;padding:5px 12px;gap:6px}
+ .watch output{font-size:24px}
+ .watch small{font-size:12px}
+ #deck .movieControls .btn{font-size:15px;padding:0 11px;min-height:40px}
+ #deck .movieControls .icon{width:40px}
+}
+@media(max-height:680px) and (max-width:740px){
+ .witness .cast{width:44px}.witness strong{font-size:13px}
+ .dialogue strong{font-size:14px}.dialogue .cast{width:55px}
+ #guide .cast{width:45px;bottom:0}
+ .dialogue{min-height:63px}
+}
+@media(max-height:540px) and (min-aspect-ratio:1/1){
+ .statements,.witness,.dialogue{flex:auto;flex-direction:row;gap:4px;text-align:left}
+ .witness .who{justify-content:start}
+ .witness strong,.dialogue strong{font-size:14px}
+ .cast,.dialogue .cast,#guide .cast{width:44px}
+ .dialogue{min-height:48px}
+ .who{font-size:12px;margin-bottom:0}.reel{margin-top:4px}
+ #deck .movieControls .btn{min-height:34px;padding:0 7px;font-size:13px}
+ #deck .movieControls .icon{width:35px}
+ .watch{font-size:12px;padding:3px 12px;gap:5px}
+ .watch output{font-size:19px}.watch small{font-size:11px}
+ .movieControls{gap:5px}
+}
+
+#lesson[data-phase="dispute"] #cameras{display:none}
+#lesson[data-phase="intro"] #burst span{top:50%;height:14px;width:9px}
+#lesson[data-phase="intro"] #burst span:nth-child(odd){left:32%}
+#lesson[data-phase="intro"] #burst span:nth-child(even){left:67%}
+@media(max-width:740px) and (min-height:541px){
+ #lesson:is([data-phase="scene"],[data-phase="dispute"]) #cameras{display:none}
+}
+@media(max-width:365px){
+ #deck .movieControls .btn{padding:0 9px;font-size:14px}
+ #deck .movieControls .icon{padding:0;width:34px}
+ #deck .witness strong{font-size:13px}
+}
 </style>
 </head>
 <body>
