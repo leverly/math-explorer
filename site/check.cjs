@@ -17,7 +17,7 @@ async function check() {
   p.on('pageerror',e=>errors.push(e.message))
   await p.goto(url)
   await p.waitForFunction(()=>[...document.images].every(i=>i.naturalWidth>0))
-  assert.equal(await p.locator('#courses article:visible').count(),4)
+  assert.equal(await p.locator('#courses article:visible').count(),6)
   assert(await p.locator('nav').isHidden())
   for(const width of widths){
    await p.setViewportSize({width,height:820})
@@ -74,6 +74,12 @@ async function check() {
    assert.equal(await p.locator('article:visible').count(),3)
    await p.unroute('https://example.test/**')
    await p.goto(url)
+  }
+  for(const lesson of ['相遇问题','追击问题']){
+    await p.click('[aria-label="开始探险，'+lesson+'"]')
+    await p.waitForSelector('#first')
+    assert.equal(await p.locator('.brand strong').innerText(),lesson)
+    await p.goto(url)
   }
   assert.deepEqual(errors,[])
   await p.click('[aria-label="开始探险，蜗牛爬井"]')

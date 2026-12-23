@@ -1,4 +1,4 @@
-// Re-render the four covers from the lesson scenes without classroom controls.
+// Re-render the covers from the lesson scenes without classroom controls.
 const fs = require('node:fs')
 const path = require('node:path')
 const start = require('../制作/snail/browser.cjs')
@@ -44,6 +44,7 @@ async function main(){
       await p.screenshot({path:path.join(__dirname,'covers',slug+'.jpg'),quality:92})
       await p.close()
     }
+    await require('../制作/journey/movie.cjs')(browser)
   }finally{await browser.close()}
 }
 main()
