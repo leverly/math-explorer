@@ -313,6 +313,84 @@ button:active:not(:disabled):not(.slot):not(.figure){filter:brightness(.96)}
 .home-link:focus-visible{outline:4px solid #0b689f;outline-offset:3px}
 .home-link:hover{filter:brightness(1.05)}
 #deck .group:has(> .home-link){flex-wrap:wrap}
+@media(max-width:750px) and (min-height:551px) and (max-height:710px){
+ .grid.recount .slot{gap:3px}
+ .grid.recount .print{flex-direction:row;min-height:27px;padding:3px 2px;gap:2px;justify-content:center}
+ .grid.recount .print .pair{width:45%}
+ .grid.recount .slot.a .toy{margin-top:0}
+}
+
+.talk:has(.guest) #fox{display:none}
+.talk .guest{width:clamp(48px,8.3vh,91px);flex:none;margin-bottom:-1.4vh;filter:drop-shadow(0 2px 1px #28333728)}
+#hint[data-who]:not([data-who=""]):before{content:attr(data-who);color:#06604d;font-weight:900;margin-right:.58em}
+.ledger{display:flex;align-items:center;justify-content:center;gap:.65em;font-size:clamp(15px,min(1.45vw,2.5vh),23px)}
+.slip{background:#fffdf2;color:#34404c;border:2px solid white;border-radius:.72em;box-shadow:0 .18em 0 #9974494a,0 .33em .62em #143e5121;display:flex;align-items:center;gap:.85em;padding:.42em .9em;white-space:nowrap}
+.slip small{background:#dbf4e9;color:#00614f;border-radius:.5em;padding:.22em .5em;font-size:.84em}
+.slip:last-child small{background:#ffebd3;color:#92411a}
+.slip b{color:#007358;font-size:1.25em;font-weight:950;border-left:2px dashed #dbc8a5;padding-left:.65em}
+.slip:last-child b{color:#ad3c14}
+.ledger i{background:#ffda5c;color:#743509;border:2px solid white;border-radius:50%;display:grid;place-items:center;width:1.65em;height:1.65em;box-shadow:var(--shade);font-size:1.18em;transform:rotate(9deg);font-weight:950}
+.slip.lit{outline:3px solid #ffbf24;background:#fffae0}
+.cueNum{display:inline-block;color:#006856;font-size:.8em;background:#d9f6e7;border-radius:.6em;padding:.12em .55em;vertical-align:.08em}
+#deck .skipStory{font-size:.95em;color:#305b6b;box-shadow:none;background:transparent;padding-inline:5px}
+@media(prefers-reduced-motion:no-preference){
+ .slip.lit{animation:stamp .34s ease-out}
+ .guest{animation:stamp .27s ease-out}
+ @keyframes stamp{0%{transform:scale(.88) rotate(-2deg)}65%{transform:scale(1.025)}100%{transform:none}}
+}
+@media(max-width:850px) and (min-height:551px){
+ .ledger{font-size:clamp(12px,3.5vw,16px);gap:.46em}
+ .slip{display:grid;grid-template-columns:auto auto;gap:.23em .5em;padding:.39em .64em}
+ .slip small{padding:.22em .4em}
+ .slip b{grid-column:1/-1;border-left:0;border-top:1px dashed #dbc8a5;padding:.1em 0 0}
+ .talk .guest{width:50px}
+ #deck .skipStory{font-size:14px}
+}
+@media(max-height:550px){
+ .ledger{font-size:12px}
+ .slip{padding:.11em .58em;gap:.6em}
+ .talk .guest{width:36px}
+ #deck .skipStory{font-size:12px}
+}
+@media(max-width:380px){
+ #deck .skipStory{font-size:12px}
+ .ledger{font-size:11.5px}
+}
+/* Reveal the footprints in reading order and the grass consumed day by day. */
+@media(prefers-reduced-motion:no-preference){
+ .grid.recount .print{animation:stamp .32s backwards}
+ .grid.recount .slot:nth-child(n+5) .print{animation-delay:1.12s}
+ .pasture .logbook .bar{animation:daysIn 1.7s steps(var(--days),end) backwards}
+ @keyframes daysIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+}
+.pasture .logbook{width:min(86vw,900px);background:#fffdf3;box-shadow:var(--shade);border-radius:1em;padding:2.5cqh 3vw;display:grid;gap:1.7cqh;font-size:clamp(14px,min(2.1vw,6cqh),28px)}
+.pasture .logbook .bar{width:calc(100% * var(--portions) / 36)}
+.pasture .logbook .bar>div{flex:1;border-radius:0;border-right:2px solid #fffbdf}
+.pasture .logbook .bar>div:first-child{border-radius:7px 0 0 7px}
+.pasture .logbook .bar>div:last-child{border-radius:0 7px 7px 0}
+.pasture .logbook .bar i{border-right:1px solid #c1ebcd}
+.pasture .logbook .bar .bonus{background:#eca121}
+.pasture .logbook .bar .bonus:first-of-type{border-left:1px solid #fff}
+.pasture .logbook .bar-caption{font-size:1em}
+.pasture .logbook+.pill{font-size:clamp(13px,4.8cqh,20px)}
+@media(max-height:550px){
+ .pasture .logbook+.pill{padding:1px 8px;min-height:0}
+ .pasture .logbook{gap:1cqh}
+}
+
+/* Leave space for the scene on short phones without scrolling the header away. */
+@media(min-height:551px) and (max-height:624px) and (max-width:750px){
+ body:has(#world):is([data-phase="scene"],[data-phase="intro"],[data-phase="guess"]) main{min-height:550px;padding-bottom:9px}
+ body:has(#world) #topic{padding-top:7px}
+ body:has(#world) header{padding-top:6px}
+ body:has(#world) #hint{font-size:13px;padding:6px 9px}
+ body:has(#world) #deck{padding-block:7px 10px}
+ body:has(#world) #deck>.group{gap:5px}
+ body:has(#world) .talk{min-height:46px}
+}
+@media(max-height:363px){
+ body:has(#world):is([data-phase="scene"],[data-phase="intro"],[data-phase="guess"]) main{min-height:310px;padding-bottom:7px}
+}
 </style>
 </head>
 <body>
@@ -342,6 +420,7 @@ button:active:not(:disabled):not(.slot):not(.figure){filter:brightness(.96)}
  </g>
 </symbol>
 </defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="oneAnimal"><rect width="125" height="128"/></clipPath></defs></svg>
 <div id="land" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1600 950" preserveAspectRatio="none">
 <defs>
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#7bd4ff"/><stop offset=".36" stop-color="#caefff"/><stop offset=".56" stop-color="#fff6d5"/></linearGradient>
