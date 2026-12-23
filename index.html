@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#d9f4ff">
-<meta name="description" content="数学探险号小学数学互动课堂。开火车过桥，清点鸡兔，去高山牧场放牛，亲手验证自己的猜想。">
+<meta name="description" content="数学探险号小学数学互动课堂。开火车过桥，清点鸡兔，去高山牧场放牛，陪小蜗牛爬井，亲手验证自己的猜想。">
 <title>数学探险号 · 小学数学互动课</title>
 <style>
 *{box-sizing:border-box}body,h1,h2,p{margin:0}body{font:600 17px/1.6 'PingFang SC','Microsoft YaHei',system-ui,sans-serif;color:#133950;background:linear-gradient(180deg,#b8e9ff 0,#e3f7ff 33%,#f5fbf8 76%,#e2f7e8);min-height:100vh}
@@ -17,9 +17,11 @@ header span{color:#215776;font-size:15px;letter-spacing:.08em}
 h1{text-align:center;font-size:clamp(32px,4.1vw,52px);font-weight:900;line-height:1.35;margin:clamp(16px,3.1vh,40px) 0 16px}
 em{font-style:normal;position:relative;display:inline-block;isolation:isolate}em:after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:4px;height:.2em;background:#ffcd3e;border-radius:50% 35% 12% 20%;transform:rotate(-1deg)}
 .steps{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.65em;font-size:15px;color:#335c71;margin-bottom:clamp(25px,5vh,52px)}.steps i{width:7px;height:7px;border-top:2px solid #66a0b1;border-right:2px solid #66a0b1;transform:rotate(45deg)}
-section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.9vw,26px)}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,1.9vw,26px)}
 article{background:#fff;padding:9px;border-radius:32px;box-shadow:0 5px 0 #afced454,0 12px 24px #14507212;--accent:#1268ad;--tint:#e5f4ff}
 article+article{--accent:#08735c;--tint:#e4f7eb}
+article:nth-child(4){--accent:#875029;--tint:#ffefb7}
+article:nth-child(4) img{object-position:50% 54%}
 article:nth-child(3){--accent:#a34717;--tint:#fff1dc}
 a{color:var(--accent);text-decoration:none;outline-offset:4px}
 a:focus-visible{outline:3px solid #243988}
@@ -29,7 +31,7 @@ a:focus-visible{outline:3px solid #243988}
 .meta{display:flex;gap:10px;align-items:center;color:var(--accent);font-size:14px}
 .meta strong{background:var(--tint);border-radius:9px;padding:3px 10px}
 h2{font-weight:900;font-size:clamp(27px,3vw,36px);margin:8px 0 3px;line-height:1.38}
-p{color:#455e6d;font-size:clamp(15px,1.4vw,18px)}
+p{text-wrap:balance;color:#455e6d;font-size:clamp(15px,1.4vw,18px)}
 .actions{margin-top:25px;gap:12px}
 a.start{padding:11px 21px;gap:12px;background:var(--accent);color:white;font-size:18px;border-radius:16px;box-shadow:inset 0 -3px 0 #10314b33}
 a.start svg{width:19px}
@@ -39,7 +41,16 @@ nav{border-top:1px dashed #c6dadd;margin-top:20px;padding:10px 0 0;font-size:15p
 nav a{padding:5px 0}nav a:hover,.actions a:last-child:hover{text-decoration:underline}
 a.start:hover,.cover:hover{filter:brightness(1.06)}
 footer{justify-content:center;gap:9px;color:#43655d;font-size:14px;margin-top:30px;text-align:center}
-@media(min-width:801px) and (max-width:1090px){
+@media(min-width:1150px){
+ main{max-width:1580px;padding-inline:2vw}
+ section{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.3vw}
+ .body{padding:18px clamp(10px,1vw,18px) 9px}
+ h2{font-size:clamp(27px,2.3vw,36px)}
+ p{min-height:3.2em;font-size:clamp(16px,1.2vw,18px)}
+ .actions{gap:6px}a.start{padding:11px 14px;gap:7px;font-size:17px}
+ .actions a:last-child{padding-inline:0;font-size:15px}
+}
+@media(min-width:801px) and (max-width:1279px){
  main{padding-inline:14px}.body{padding:16px 9px 7px}.meta{gap:6px;font-size:13px}.meta strong{padding-inline:6px}
  .actions{gap:4px}a.start{font-size:15px;gap:6px;padding:10px 12px}.actions a:last-child{font-size:14px;gap:4px;padding-inline:1px}
  p{min-height:3.2em}
@@ -89,6 +100,14 @@ footer{justify-content:center;gap:9px;color:#43655d;font-size:14px;margin-top:30
 <div class="actions"><a class="start" href="cow-grass/" aria-label="开始探险，牛吃草问题">开始探险 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15m-7-7 7 7-7 7" stroke="white" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></svg></a>
 <a href="cow-grass/recap.mp4" aria-label="观看牛吃草问题回顾动画"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 7v10l7-5Z"/></svg>62 秒回顾</a></div>
 <nav aria-label="牛吃草问题资料"><a href="cow-grass/worksheet.pdf">实验单与教师提问页 ↗</a></nav>
+</div></article>
+<article>
+<a class="cover" href="snail-well/" aria-label="进入蜗牛爬井"><img src="snail-well/preview.jpg" alt="蜗牛爬井互动场景"></a>
+<div class="body"><div class="meta"><strong>第 4 站 · 花园小井</strong>二年级数学</div>
+<h2>蜗牛爬井</h2><p>白天爬 3 米，夜里滑 2 米，第几天能爬出 7 米深的井？</p>
+<div class="actions"><a class="start" href="snail-well/" aria-label="开始探险，蜗牛爬井">开始探险 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15m-7-7 7 7-7 7" stroke="white" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></svg></a>
+<a href="snail-well/recap.mp4" aria-label="观看蜗牛爬井回顾动画"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 7v10l7-5Z"/></svg>62 秒回顾</a></div>
+<nav aria-label="蜗牛爬井资料"><a href="snail-well/worksheet.pdf">实验单与教师提问页 ↗</a></nav>
 </div></article>
 </section>
 <footer>版权所有，抄袭必究</footer>
