@@ -457,9 +457,17 @@ input[type=range]{margin:0;height:clamp(31px,10cqh,48px);flex:1;min-width:0;back
  body:has(#world) .talk{min-height:46px}
 }
 @media(max-height:363px){
- body:has(#world):is([data-phase="scene"],[data-phase="intro"],[data-phase="guess"]) main{min-height:310px;padding-bottom:7px}
+ body:has(#world) main{min-height:300px;padding-bottom:7px}
+ body:has(#world) #deck{padding-block:4px 6px}
+ body:has(#world) #topic{padding-top:3px}
 }
 </style>
+<style>#rotate-phone{display:none}</style>
+  <style id="phone-portrait" media="(orientation: portrait) and (max-width: 600px)">
+    html,body{overflow:hidden}
+    main{visibility:hidden}
+    #rotate-phone{display:grid}
+  </style>
 </head>
 <body>
 <main><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -594,6 +602,31 @@ input[type=range]{margin:0;height:clamp(31px,10cqh,48px);flex:1;min-width:0;back
 </section>
 <dialog id="film"><div><strong>牛吃草问题 · 动画回顾</strong><button data-act="close" aria-label="关闭动画">×</button></div><video playsinline controls preload="none" aria-label="带中文字幕的动画讲解"></video></dialog>
 </main>
+<style>
+#rotate-phone{
+ position:fixed;inset:0;z-index:2147483647;margin:0;padding:20px;box-sizing:border-box;
+ width:100%;height:100%;max-width:none;max-height:none;border:0;border-radius:0;outline:none;
+ place-content:center;justify-items:center;text-align:center;color:#153852;
+ background:linear-gradient(#9adfff,#e2f7ff 62%,#fff8df);overscroll-behavior:none;
+}
+#rotate-phone::backdrop{background:#bceafe}
+#rotate-phone svg{width:min(48vw,190px);height:auto;margin-bottom:18px}
+#rotate-phone strong{font-size:clamp(22px,6.6vw,30px);line-height:1.4}
+#rotate-phone p{margin:10px 0 0;font-size:16px;line-height:1.65;color:#335671}
+</style>
+<dialog id="rotate-phone" aria-labelledby="rotate-title" aria-describedby="rotate-help" closedby="none">
+ <svg viewBox="0 0 194 150" aria-hidden="true" stroke="#163953" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="97" cy="75" r="73" fill="#fff9dc" stroke="none"/>
+  <rect x="37" y="12" width="63" height="111" rx="12" fill="#fff" stroke-dasharray="5 9" opacity=".42"/>
+  <path d="M116 18q34 0 41 34m-15-9 16 12 10-17" fill="none"/>
+  <rect x="29" y="65" width="136" height="73" rx="14" fill="#ffce40"/>
+  <rect x="40" y="75" width="108" height="53" rx="6" stroke-width="3" fill="#fff"/>
+  <path d="M156 97v9M76 94v6m36-6v6m-28 8q10 11 20 0" fill="none"/>
+ </svg>
+ <strong id="rotate-title">请把手机横过来</strong>
+ <p id="rotate-help">手机上课只支持横屏<br>如果画面没转动，请开启自动旋转</p>
+</dialog>
+
 <script src="./lesson.js"></script>
 </body>
 </html>
