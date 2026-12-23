@@ -17,7 +17,8 @@
 
 ## 目录
 
-- `site/index.html` 是选课首页。页面中的资源地址均为相对路径。
+- `site/index.html` 是选课首页，每行两课、每页最多五行。第 11 张卡片起自动分页，页码可通过 `?page=2` 等地址直接访问。
+- `site/covers/` 保存不含课件操作栏的场景封面。若要重绘四张封面，安装下方依赖及 Chromium 后运行 `node site/covers.cjs`，再构建站点。
 - `制作/six`、`制作/farm`、`制作/pasture` 和 `制作/snail` 分别保存四课的源文件、录音、动画、依赖锁文件和自动化测试。
 - `六步互动课` 保存学生可打开的六步版单文件、预览图和资料。
 - `制作` 第一层及 `交付` 保留早期四站版《火车过桥》和短片制作资料。火车课堂设计 PDF 沿用四站版实验单，线上课程为六步版。
@@ -45,4 +46,5 @@ npm test --prefix 制作/six
 npm test --prefix 制作/farm
 npm test --prefix 制作/pasture
 npm test --prefix 制作/snail
+node site/check.cjs
 ```

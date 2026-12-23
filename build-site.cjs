@@ -11,6 +11,7 @@ const lessons = [
 fs.mkdirSync('dist', {recursive: true})
 fs.writeFileSync('dist/.nojekyll', '')
 fs.copyFileSync('site/index.html','dist/index.html')
+fs.cpSync('site/covers','dist/covers',{recursive:true})
 for (const lesson of lessons) {
   const from = path.join('制作',lesson.source)
   const out = path.join('dist',lesson.slug)
