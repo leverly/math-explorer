@@ -1,0 +1,145 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>火车过桥｜课堂设计与实验单</title>
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box}
+:root{--ink:#17364f;--blue:#1265ae;--line:#d1e2ea;--y:#ffd958;--teal:#007c71;--red:#cb4d2a}
+body{margin:0;background:#f2f6f9;color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.58;font-size:15px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+section{width:210mm;height:296.8mm;background:white;position:relative;break-after:page;padding:42px 52px 45px;margin:auto;isolation:isolate}
+section:last-child{break-after:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between}
+header{font-weight:800;letter-spacing:1px;font-size:14px;margin-bottom:27px}
+header b{color:#085799;display:flex;align-items:center;font-size:15px;gap:10px}
+header b:before{content:"";width:38px;height:13px;display:inline-block;background:linear-gradient(90deg,#f05b34 0 30%,transparent 30% 35%,#f7bb23 35% 65%,transparent 65% 70%,#0c988c 70%);border-radius:3px}
+header span{color:#53728c;font-weight:600}
+footer{position:absolute;bottom:30px;left:52px;right:52px;font-size:12px;letter-spacing:.7px;border-top:1px solid #c3d8df;padding-top:11px;color:#536b7d}
+footer strong{font-size:14px;color:var(--blue)}
+h1,h2,h3,p,figure{margin:0}h1{font-size:35px;line-height:1.32;font-weight:900;letter-spacing:-1px}h2{font-size:21px;margin:21px 0 8px;line-height:1.46;font-weight:850}h3{font-size:17px}em{font-style:normal;background:linear-gradient(transparent 71%,#ffdc61 71%,#ffdc61 95%,transparent 95%)}
+.lead{font-size:16px;color:#42617a;line-height:1.62;margin:10px 0 17px}
+.hero{position:relative;overflow:hidden;border-radius:17px;height:211px;display:flex;align-items:center}
+.hero img{width:100%;display:block;transform:translateY(-7px)}
+.hero span{position:absolute;left:18px;bottom:15px;font-weight:700;line-height:1.1;background:#123550eb;padding:10px 16px;color:white;border-radius:40px}
+.item{display:grid;grid-template-columns:106px 1fr;border-bottom:1px solid var(--line);padding:17px 0;gap:12px;align-items:baseline}
+.item h3{white-space:nowrap;font-size:17px;line-height:1.35;color:var(--blue)}.item small{display:block;color:#55758e;font-size:13px;font-weight:600;margin-top:6px;letter-spacing:.5px}
+.item p{color:#365268;font-size:14.7px;line-height:1.62}.item b{color:var(--ink)}
+.note{margin-top:19px;background:#eaf6fb;padding:14px 19px;border-radius:11px;line-height:1.65;font-size:14.4px}
+.note b{color:var(--blue)}
+.note.gold{background:#fff4cd}.note.gold b{color:#924117}
+.note strong{color:#0b6762}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.54}
+th,td{text-align:left;vertical-align:top;border-bottom:1px solid #c9dde5;padding:10px 10px}
+th{font-weight:750;background:#eef6fa;color:#285778}td:first-child{font-weight:800;color:var(--blue);white-space:nowrap}
+.math{color:#0d658a;font-weight:800;white-space:nowrap}
+.timing{background:#f2f9fd;padding:13px 20px 8px;border-radius:16px}
+.timing svg{width:100%;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:14px}
+.two>div{padding:14px 16px;background:#e6f6f3;border-radius:12px}
+.two>div:last-child{background:#fff4cf}
+.two b{color:#086456}.two>div:last-child b{color:#874013}
+.two p{font-size:14px;margin-top:5px;line-height:1.53}
+.two strong{display:block;margin-top:5px;font-size:19px}
+.blank{display:inline-block;width:65px;border-bottom:1px solid #4f7388;height:19px;vertical-align:baseline}
+.line{border-bottom:1px solid #9eb5c1;display:block;margin-top:14px;height:24px}
+.sheet table{font-size:15px}.sheet td{height:41px;padding:7px 10px;vertical-align:middle;text-align:center}
+.sheet th{text-align:center}.sheet h2{margin-top:16px;margin-bottom:5px}.sheet p{font-size:15.5px;line-height:1.65}.sheet .line{margin-top:9px;height:22px}.sheet header{margin-bottom:17px}
+.block{border:1px solid #c8dbe4;border-radius:12px;padding:4px 14px;margin:9px 0 12px}
+.draw{display:flex;gap:15px;align-items:center;margin:8px 0;justify-content:space-between}
+.draw span{font-size:15px;font-weight:700}.draw svg{width:490px}
+.models{font-size:14.6px}.models td,.models th{padding:13px 9px}.models td:nth-child(2){color:#1f445f}
+.models td:first-child{white-space:nowrap}
+.models strong{display:block;color:#0c766b;font-size:12px;margin-top:4px;font-weight:600}
+ol{padding:0;margin:13px 0 0;list-style:none}li{margin:7px 0}li b{color:var(--blue);padding-right:7px}
+@media screen{section{box-shadow:0 4px 12px #102a4422;margin:20px auto}}
+</style></head>
+<body>
+<section>
+<header><b>数学探险号　/　01</b><span>教师用　·　四至五年级　·　约 8 分钟</span></header>
+<h1>火车过桥，<em>谁到了才停表？</em></h1>
+<p class="lead">一列长 100 米的火车以每秒 20 米的速度匀速驶过一座长 300 米的桥。从车头刚上桥，到车尾刚离桥，一共需要多少秒？</p>
+<figure class="hero"><img src="f16.jpg"><span>观察任务　盯住最后一节车厢</span></figure>
+<h2>先交出秒表，让孩子决定何时停</h2>
+<p>把全班分成“车头组”和“车尾组”。每组派一人负责指认自己的位置。第一次播放前，让大家先各自写下预测和理由，暂时保留不同意见。</p>
+<div class="item"><h3>01　看一看<small>0—2 分钟</small></h3><p><b>点「发车」，在第 15 秒定格。</b> 请车头组指出桥的出口，再请车尾组指出最后一节车厢。问“如果现在停表，桥上还看得见车厢吗？”先投票，再点选答案。</p></div>
+<div class="item"><h3>02　动手量<small>2—4 分钟</small></h3><p><b>让一名学生拖动车身，另一名同学喊停。</b> 看车尾对准出口时的读数，点「检查」。追问“刚刚车尾走了 100 米，车头走了多少米？两节车厢的间距变了吗？”</p></div>
+<div class="item"><h3>03　算一算<small>4—6 分钟</small></h3><p><b>请学生沿着蓝、黄两段路从左往右指一遍。</b> 先说每段表示什么，再选择运算符和时间。点「看回放」，用 15 秒加 5 秒验算。回放为 4 倍速，表上显示模拟行程时间。</p></div>
+<div class="item"><h3>04　小挑战<small>6—8 分钟</small></h3><p><b>只替换问法，车、桥、速度保持不变。</b> 问“整列火车都在桥上有多久？”让学生先找新的起止时刻，再选答案并看验证。请他解释两次计时为什么相差 10 秒。</p></div>
+<div class="note"><b>课堂准备　</b>用浏览器打开 HTML，点击小喇叭可重听讲解。投屏时可关掉配音，由学生解说。59 秒短片留到课后复盘，避免提前揭晓答案。无设备时，用 10 厘米纸条和 30 厘米纸桥代替。</div>
+<footer><span>行程问题　/　教学流程</span><strong>01　/　04</strong></footer>
+</section>
+<section>
+<header><b>数学探险号　/　01</b><span>教师用　·　板书与诊断</span></header>
+<h1>换个起点，<em>多走还是少走？</em></h1>
+<p class="lead">四幅图使用同一把尺。先找开始和结束的画面，再比较同一个点的位置。图中小红车右端是车头，左端是车尾，箭头表示行驶方向。</p>
+<div class="timing" id="moments"></div>
+<div class="two">
+<div><b>整个过桥过程　① → ④</b><p>车头从入口出发，到出口后还要走一个车长，车尾才离桥。</p><strong>（300 ＋ 100）÷ 20 ＝ 20 秒</strong></div>
+<div><b>整列车都在桥上　② → ③</b><p>车尾刚上桥时，车头已走了 100 米，离出口还剩 200 米。</p><strong>（300 － 100）÷ 20 ＝ 10 秒</strong></div>
+</div>
+<h2>听学生怎么说，再决定停在哪一帧</h2>
+<table>
+<thead><tr><th style="width:24%">学生的解释</th><th style="width:37%">请他做一个动作</th><th>追问</th></tr></thead>
+<tr><td>“15 秒就够了。”</td><td>回到第 15 秒，把手指放到车尾。</td><td>这 15 秒，是车头从哪儿走到哪儿的时间？</td></tr>
+<tr><td>“还要加两次车长。”</td><td>向前移一个车身。两根手指分别跟着车头和车尾。</td><td>两个手指是同时走，还是轮流走？计时器走了几次 5 秒？</td></tr>
+<tr><td>“看到过桥就用加法。”</td><td>用两张纸盖住①和④，只看②③。</td><td>现在车头从哪里出发？到出口的距离有一整座桥那么长吗？</td></tr>
+</table>
+<div class="note gold"><b>给老师的边界条件　</b>若车长等于桥长，整列车恰好都在桥上只有一个瞬间，持续 0 秒。若车长超过桥长，整车无法同时在桥上。始终假定火车匀速直行，忽略加减速。</div>
+<footer><span>行程问题　/　同一列车的两个计时区间</span><strong>02　/　04</strong></footer>
+</section>
+<section class="sheet">
+<header><b>数学探险号　/　实验单</b><span>姓名　____________　　日期　____________</span></header>
+<h1>我来当<em>列车长</em></h1>
+<p class="lead">火车长 100 米，桥长 300 米，火车每秒走 20 米。火车一直向右开。</p>
+<h2>一　我会在什么时候喊停？</h2>
+<p>我猜整列火车过完桥要用 <span class="blank"></span> 秒。我的理由是</p><div class="line"></div>
+<h2>二　把火车画到轨道上</h2>
+<p>每格代表 100 米。用一个长方形代表整列火车，在车头画上向右的箭头。</p>
+<div class="block" id="drawing"></div>
+<p>从第一幅图到第二幅图，车头又走了 <span class="blank"></span> 米，用了 <span class="blank"></span> 秒。</p>
+<h2>三　只改一个条件，先预测，再发车</h2>
+<p>点击烧瓶，进入「自由实验」。把每一次与第一行比较，在最后一栏写下实测时间。</p>
+<table style="margin-top:12px"><tr><th>车长（米）</th><th>桥长（米）</th><th>速度（米/秒）</th><th>预测（秒）</th><th>实测（秒）</th></tr>
+<tr><td>100</td><td>300</td><td>20</td><td></td><td></td></tr>
+<tr><td>140</td><td>300</td><td>20</td><td></td><td></td></tr>
+<tr><td>100</td><td>300</td><td>10</td><td></td><td></td></tr></table>
+<h2>四　最后一站</h2>
+<p>一列长 120 米的火车匀速穿过 240 米长的山洞，每秒走 20 米。从车头进洞到车尾出洞，需要几秒？整列车都在洞里的时间又是几秒？写出两道算式。</p>
+<div class="line"></div><div class="line"></div>
+<footer><span>学生用　/　可单独打印本页</span><strong>03　/　04</strong></footer>
+</section>
+<section>
+<header><b>数学探险号　/　模型迁移</b><span>教师用　·　选题与互动设计</span></header>
+<h1>下一道题，<em>让孩子动什么？</em></h1>
+<p class="lead">先找学生容易看错的数量关系，再设计一个能检验猜想的动作。下面八种模型各选一个动作，学生做完后，可以指着操作痕迹解释算式。</p>
+<table class="models"><thead><tr><th style="width:18%">模型</th><th style="width:41%">可以怎样玩</th><th>让孩子解释的关系</th></tr></thead>
+<tr><td>相遇问题<strong>双车同时发车</strong></td><td>两辆车从公路两端相向而行。每按一次，两车各走 1 秒，涂亮各自的路程。</td><td>中间的空隙每秒缩短多少？把两车各自走的那一段拼在一起，看看为什么要把速度相加。</td></tr>
+<tr><td>追及问题<strong>同向追逐</strong></td><td>把镜头固定在前车旁边。先让两车同速，再给后车提速，观察间距尺。</td><td>同速时为什么追不上？后车每秒多走的那一截，才是缩短的距离。</td></tr>
+<tr><td>植树问题<strong>摆树数空隙</strong></td><td>在直路两端插旗，等距放树。依次移走一端、两端的树，保留地面分段线。</td><td>路没变，间隔数没变。两端都种、只种一端、都不种，棵数各是多少？</td></tr>
+<tr><td>和差问题<strong>剪纸带</strong></td><td>把两条纸带左端对齐，剪下长条多出的部分，再把剩下的总长度平分。</td><td>剪下的是差。总和减去差以后，为什么正好剩两份短条？</td></tr>
+<tr><td>鸡兔同笼<strong>换动物</strong></td><td>先把所有位置坐满鸡。每把一只鸡换成一只兔，只更新脚数计数器。</td><td>头数不变，脚每次多 2 只。把缺少的脚数除以 2，为什么能算出兔子数？</td></tr>
+<tr><td>平均数<strong>搬积木</strong></td><td>把高塔上的积木搬到矮塔，直到所有塔一样高。再倒放每次搬动。</td><td>什么一直没变？总块数固定，平均分到各塔后，每塔有几块？</td></tr>
+<tr><td>分数比较<strong>换一张饼</strong></td><td>先叠放两张等大的饼，取二分之一和三分之一。再单独放大第二张饼。</td><td>同一个整体里哪份大？比较实际分到的量时，为什么还要问饼原来有多大？</td></tr>
+<tr><td>面积转化<strong>剪拼图形</strong></td><td>沿高剪开平行四边形（高落在底边上），把一端的三角形平移到另一端，拼成长方形。</td><td>没有重叠也没有空隙。长方形的长和宽，分别对应原图的哪两条线段？</td></tr>
+</table>
+<div class="note"><b>实验单参考　</b>第二题多走 100 米，用 5 秒。第三题依次为 20 秒、22 秒、40 秒。第四题穿过山洞用（240 ＋ 120）÷ 20 ＝ 18 秒，整车都在洞内为（240 － 120）÷ 20 ＝ 6 秒。</div>
+<footer><span>教学设计　/　其他模型为选题构想</span><strong>04　/　04</strong></footer>
+</section>
+<script>
+let line=(x,y,u,v,c,w=2)=>'<path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+w+'"/>'
+let text=(x,y,t,size=15,c='#183d5e',a='start')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-weight="700" font-size="'+size+'" text-anchor="'+a+'">'+t+'</text>'
+let g=text(285,18,'入口',13,'#356285','middle')+text(540,18,'出口',13,'#356285','middle')
+for(let [i,a] of ['①　车头上桥','②　车尾上桥','③　车头到出口','④　车尾离桥'].entries()){
+ let y=64+i*57,d=[0,1,3,4][i],x=200+d*85
+ g+=text(1,y-6,a,15)+text(144,y-6,[0,5,15,20][i]+' 秒',15,'#0b7692','middle')
+ g+=line(193,y,638,y,'#acbec8',2)+line(285,y,540,y,'#1671b2',6)
+ for(let i of [285,540])g+=line(i,y-36,i,y+7,'#6891aa',1.4)
+ g+='<rect x="'+x+'" y="'+(y-29)+'" rx="4" width="85" height="25" fill="#df512c"/>'
+ for(let j=0;j<3;j++)g+='<rect width="11" height="10" rx="2" x="'+(x+7+16*j)+'" y="'+(y-24)+'" fill="#fff2ce"/>'
+ g+='<path d="M'+(x+58)+' '+(y-16)+'h18m-7-7 7 7-7 7" fill="none" stroke="white" stroke-width="3"/>'
+}
+document.querySelector('#moments').innerHTML='<svg viewBox="0 0 650 251">'+g+'</svg>'
+for(let label of ['车头刚到出口','车尾刚到出口']){
+ let r=line(21,42,471,42,'#a6b8c4')+line(111,42,381,42,'#1767a5',5)
+ for(let x=21;x<=472;x+=90)r+=line(x,34,x,49,'#294e6b',1.5)
+ r+=text(111,66,'入口',13,'#3c6379','middle')+text(381,66,'出口',13,'#3c6379','middle')
+ document.querySelector('#drawing').innerHTML+='<div class="draw"><span>'+label+'</span><svg viewBox="0 0 490 68">'+r+'</svg></div>'
+}
+</script>
+</body></html>

@@ -1,0 +1,16 @@
+.DS_Store
+node_modules/
+dist/
+offline/
+checks/
+*.part
+*.log
+/制作/tmp/
+/制作/movie.html
+/制作/movie.mp4
+/制作/film.wav
+/制作/theme.wav
+/制作/qa-*.jpg
+/制作/farm/output/
+*.zip
+.published/

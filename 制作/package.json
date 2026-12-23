@@ -1,0 +1,7 @@
+{
+  "name": "math-express-bridge",
+  "private": true,
+  "scripts": { "build": "node build.cjs" },
+  "dependencies": { "three": "0.187.0" },
+  "devDependencies": { "esbuild": "0.25.12" }
+}
