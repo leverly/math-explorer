@@ -8,15 +8,16 @@
 | --- | --- | --- | --- |
 | [火车过桥](https://leverly.github.io/math-explorer/train-bridge/) | 判断车尾离桥的时刻，解释为什么路程还要加上车长 | [制作/six](制作/six) | [课堂设计与实验单](交付/火车过桥·课堂设计与实验单.pdf) |
 | [鸡兔同笼](https://leverly.github.io/math-explorer/chicken-rabbit/) | 用替换和遮脚印找出鸡兔只数，再挑战自行车和三轮车 | [制作/farm](制作/farm) | [实验单与教师提问页](六步互动课/鸡兔同笼·实验单与教师提问页.pdf) |
+| [牛吃草问题](https://leverly.github.io/math-explorer/cow-grass/) | 比较两次放牧记录，用每天新长和净减少的草量推算天数，再挑战水池抽水 | [制作/pasture](制作/pasture) | [实验单与教师提问页](六步互动课/牛吃草问题·实验单与教师提问页.pdf) |
 
 ## 离线上课
 
-在选课首页点击“下载离线版”，或下载 [六步互动课](六步互动课) 中对应的 HTML 文件。用浏览器打开，内含语音、动画与互动场景。课堂操作只在当前页面保留。
+从 [六步互动课](六步互动课) 下载对应的 HTML 文件，用浏览器打开。文件内含语音、动画与互动场景。课堂操作只在当前页面保留。
 
 ## 目录
 
 - `site/index.html` 是选课首页。页面中的资源地址均为相对路径。
-- `制作/six` 和 `制作/farm` 分别保存两课的源文件、录音、动画、依赖锁文件和自动化测试。
+- `制作/six`、`制作/farm` 和 `制作/pasture` 分别保存三课的源文件、录音、动画、依赖锁文件和自动化测试。
 - `六步互动课` 保存学生可打开的六步版单文件、预览图和资料。
 - `制作` 第一层及 `交付` 保留早期四站版《火车过桥》和短片制作资料。火车课堂设计 PDF 沿用四站版实验单，线上课程为六步版。
 
@@ -27,16 +28,18 @@
 ```sh
 npm ci --prefix 制作/six
 npm ci --prefix 制作/farm
+npm ci --prefix 制作/pasture
 node build-site.cjs
 ```
 
-生成的 `dist/` 可直接部署为静态网站，包含选课首页、两节互动课、离线版、视频和实验单。站点使用 `gh-pages` 分支根目录，更新时同步整个 `dist/` 的内容并保留 `.nojekyll`。源码保存在 `main` 分支。
+生成的 `dist/` 可直接部署为静态网站，包含选课首页、三节互动课、离线版、视频和实验单。站点使用 `gh-pages` 分支根目录，更新时同步整个 `dist/` 的内容并保留 `.nojekyll`。源码保存在 `main` 分支。
 
 ## 验证
 
-在已安装 Chromium 的环境中执行两套测试。首次运行时可在任一课的源码目录执行 `npx playwright install chromium`。也可用 `CHROMIUM_PATH` 指定浏览器程序。
+在已安装 Chromium 的环境中执行三套测试。首次运行时可在任一课的源码目录执行 `npx playwright install chromium`。也可用 `CHROMIUM_PATH` 指定浏览器程序。
 
 ```sh
 npm test --prefix 制作/six
 npm test --prefix 制作/farm
+npm test --prefix 制作/pasture
 ```

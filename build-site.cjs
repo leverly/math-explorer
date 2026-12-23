@@ -4,7 +4,8 @@ const { execFileSync } = require('node:child_process')
 process.chdir(__dirname)
 const lessons = [
   { source: 'six', slug: 'train-bridge', cover: '课堂预览.jpg', sheet: '交付/火车过桥·课堂设计与实验单.pdf', title: '火车过桥' },
-  { source: 'farm', slug: 'chicken-rabbit', cover: '鸡兔同笼·课堂预览.jpg', sheet: '六步互动课/鸡兔同笼·实验单与教师提问页.pdf', title: '鸡兔同笼' }
+  { source: 'farm', slug: 'chicken-rabbit', cover: '鸡兔同笼·课堂预览.jpg', sheet: '六步互动课/鸡兔同笼·实验单与教师提问页.pdf', title: '鸡兔同笼' },
+  { source: 'pasture', slug: 'cow-grass', cover: '牛吃草问题·课堂预览.jpg', sheet: '六步互动课/牛吃草问题·实验单与教师提问页.pdf', title: '牛吃草问题' }
 ]
 fs.mkdirSync('dist', {recursive: true})
 fs.writeFileSync('dist/.nojekyll', '')

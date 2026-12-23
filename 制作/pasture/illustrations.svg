@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="milkTint" x2=".24" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#f3e7d1"/></linearGradient>
+  <linearGradient id="meadow" x2=".18" y2="1"><stop stop-color="#c1db26"/><stop offset="1" stop-color="#5ea625"/></linearGradient>
+  <symbol id="calf" viewBox="0 0 220 200" overflow="visible">
+    <ellipse cx="108" cy="185" rx="89" ry="10" fill="#455b2640"/>
+    <g stroke="#533729" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+     <path d="M46 123Q8 123 12 83" fill="none" stroke-width="6"/><ellipse cx="12" cy="82" rx="7" ry="13" fill="currentColor"/>
+     <g id="legs"><path d="M40 143V177Q55 191 66 177V143M103 143V177Q118 191 128 177V143" fill="#fff8e9"/>
+     <path d="M39 169H66V179Q53 191 39 179ZM102 169H129V179Q115 191 102 179Z" fill="#513739"/></g>
+     <use href="#legs" transform="translate(21 -6)"/>
+     <ellipse cx="90" cy="125" rx="66" ry="42" fill="url(#milkTint)"/>
+     <path d="M26 124Q32 99 65 88Q90 120 60 130Q40 137 26 124" fill="currentColor" stroke="none"/>
+     <ellipse cx="83" cy="143" rx="12" ry="9" fill="currentColor" stroke="none"/>
+     <path d="M95 106Q123 136 153 119L152 132Q121 150 93 120Z" fill="#ea4527"/>
+     <path d="M131 134L124 151H146L139 134Z" fill="#ffbf16"/>
+     <path d="M100 52Q63 36 90 8Q93 26 116 30M166 52Q203 36 176 8Q173 26 150 30" fill="#ffcc6e"/>
+     <path d="M90 73Q56 75 51 45Q71 28 99 54M180 73Q209 75 218 45Q198 28 170 54" fill="currentColor"/>
+     <rect x="78" y="24" width="113" height="103" rx="49" fill="url(#milkTint)"/>
+     <path d="M83 53Q96 27 124 26Q132 68 104 81Q77 88 83 53" fill="currentColor" stroke="none"/>
+     <g id="eye"><ellipse cx="111" cy="67" rx="7" ry="10" fill="#30202c"/><circle cx="113" cy="63" r="3" stroke="none" fill="white"/></g>
+     <use href="#eye" x="46"/>
+     <ellipse cx="134" cy="103" rx="42" ry="26" fill="#ffa9a0"/>
+     <path d="M118 95h3m27 0h3" stroke-width="6"/><path d="M125 110Q134 119 143 110" fill="none"/>
+    </g>
+  </symbol>
+  <g id="sprig">
+   <path d="M0 0Q-21-19-32-41Q-10-34 0-15Q-6-44 5-60Q18-39 8-15Q16-31 34-39Q26-11 0 0" fill="url(#meadow)" stroke="#468c27" stroke-width="2" stroke-linejoin="round"/>
+   <path d="M1-2L5-44" stroke="#478916" stroke-width="2"/>
+  </g>
+  <symbol id="plot" viewBox="0 0 320 170">
+   <ellipse cx="160" cy="155" rx="149" ry="13" fill="#4366214a"/>
+   <rect x="12" y="95" width="296" height="58" rx="14" fill="#ae6236"/>
+   <rect x="8" y="79" width="304" height="49" rx="13" fill="#9dc837" stroke="#619721" stroke-width="5"/>
+   <g id="leaves"><use href="#sprig" x="52" y="94"/><use href="#sprig" x="106" y="94"/><use href="#sprig" x="160" y="94"/><use href="#sprig" x="216" y="94"/><use href="#sprig" x="264" y="94"/></g>
+   <use href="#leaves" y="20" x="9"/>
+  </symbol>
+ </defs>
+</svg>

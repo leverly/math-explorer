@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>牛吃草问题 · 实验单与教师提问页</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html{font:12pt/1.6 'PingFang SC','Microsoft YaHei',sans-serif;color:#16394c;-webkit-print-color-adjust:exact}
+body,h1,h2,h3,p,figure{margin:0}
+section{height:297mm;width:210mm;padding:13mm 16mm;position:relative;break-after:page}
+section:last-child{break-after:auto}
+header,footer,.pair,.marks,.summary,.row{display:flex;align-items:center;justify-content:space-between}
+header{font-size:10.5pt;color:#135e56;padding-bottom:3mm;border-bottom:1.8pt solid #167860}
+header b{font-size:12pt}
+header i,.num{background:#067761;color:white;text-align:center;display:inline-block;min-width:7mm;height:7mm;line-height:7mm;border-radius:50%;font-style:normal;font-weight:750;margin-right:1.6mm}
+header i{background:#ffd464;color:#5d3813}
+h1{font-size:24pt;line-height:1.25;letter-spacing:.04em;margin-bottom:2mm}
+h2{font-size:14.2pt;margin:5.2mm 0 1.6mm;color:#104942}
+h3{font-size:11.6pt;color:#07594c}
+footer{font-size:9.8pt;position:absolute;bottom:10mm;left:16mm;right:16mm;color:#54716b;border-top:1px solid #b7d6ca;padding-top:2.5mm}
+.hero{padding:5mm 0 1mm;display:flex;align-items:center;justify-content:space-between}
+.hero p{font-size:11.7pt}
+.hero svg{width:50mm}
+b{font-weight:760}
+.line{display:inline-block;width:13mm;border-bottom:1px solid #4c7472;margin:0 1mm;vertical-align:baseline}
+.long{width:26mm}
+p{line-height:1.7}
+.green,.warm{background:#edf8f4;border-radius:3mm;padding:3mm 4mm;margin-top:2.5mm}
+.write{height:9mm;border-bottom:1px solid #adc3c2;display:inline-block;flex:1;margin-left:3mm}
+.row{gap:3mm}
+.check{border-left:3px solid #efb625;padding-left:4mm;margin-top:2.5mm}
+.check p{font-size:11.4pt}
+table{border-collapse:collapse;width:100%;font-size:11pt;margin-top:2.5mm}
+td,th{border:1px solid #bdd5cc;padding:1.35mm;text-align:center}
+th{background:#ecf6f1;color:#084d40}
+.sml{font-size:10.5pt;color:#456158}
+.teacher .hero{padding-bottom:1.7mm}
+.teacher .hero p{font-size:11.3pt}
+.teacher .green{margin-top:1mm}
+.teacher h2{margin:4mm 0 1.5mm}
+.teacher .item{display:grid;grid-template-columns:35mm auto;gap:3.5mm;padding:2.7mm 0;border-bottom:1px solid #c0dcd2}
+.item p{font-size:11pt}
+.item h3{font-size:12pt}.item aside{font-size:10pt;color:#396661}
+.item p b{font-size:11.5pt}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.cols p,.teacher .warm,.teacher .green,.teacher .green p{font-size:11pt}
+.teacher .green p,.teacher .warm p{line-height:1.62}
+section{padding-top:10mm}
+.hero,.teacher .hero{padding:3.8mm 0 0}
+.hero svg{width:43mm}
+h2,.teacher h2{margin:3.25mm 0 1mm}
+.warm{background:#fff5d4}
+.green,.warm{padding:2mm 3.5mm;margin-top:2mm}
+td,th{padding:1mm}
+.hero svg{height:29mm;width:43mm}
+.student td{height:10mm}
+.sketch{display:flex;gap:5mm;margin-top:2mm}
+.sketch div{flex:1;padding:2mm 4mm;height:18mm;background:#f1f9f4;border:1.1pt dashed #80b6a3;border-radius:3mm;font-size:10.5pt;color:#2b6053}
+.student .green p,.student .warm p{font-size:11.5pt;line-height:1.92}
+.student .row{font-size:11.5pt}
+.teacher .item{padding:2.6mm 0}
+.teacher .item h3{font-size:11.6pt}
+.student .hero p{font-size:11pt}
+#rules{font-size:11.5pt;line-height:1.72}
+</style>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="milkTint" x2=".24" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#f3e7d1"/></linearGradient>
+  <linearGradient id="meadow" x2=".18" y2="1"><stop stop-color="#c1db26"/><stop offset="1" stop-color="#5ea625"/></linearGradient>
+  <symbol id="calf" viewBox="0 0 220 200" overflow="visible">
+    <ellipse cx="108" cy="185" rx="89" ry="10" fill="#455b2640"/>
+    <g stroke="#533729" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+     <path d="M46 123Q8 123 12 83" fill="none" stroke-width="6"/><ellipse cx="12" cy="82" rx="7" ry="13" fill="currentColor"/>
+     <g id="legs"><path d="M40 143V177Q55 191 66 177V143M103 143V177Q118 191 128 177V143" fill="#fff8e9"/>
+     <path d="M39 169H66V179Q53 191 39 179ZM102 169H129V179Q115 191 102 179Z" fill="#513739"/></g>
+     <use href="#legs" transform="translate(21 -6)"/>
+     <ellipse cx="90" cy="125" rx="66" ry="42" fill="url(#milkTint)"/>
+     <path d="M26 124Q32 99 65 88Q90 120 60 130Q40 137 26 124" fill="currentColor" stroke="none"/>
+     <ellipse cx="83" cy="143" rx="12" ry="9" fill="currentColor" stroke="none"/>
+     <path d="M95 106Q123 136 153 119L152 132Q121 150 93 120Z" fill="#ea4527"/>
+     <path d="M131 134L124 151H146L139 134Z" fill="#ffbf16"/>
+     <path d="M100 52Q63 36 90 8Q93 26 116 30M166 52Q203 36 176 8Q173 26 150 30" fill="#ffcc6e"/>
+     <path d="M90 73Q56 75 51 45Q71 28 99 54M180 73Q209 75 218 45Q198 28 170 54" fill="currentColor"/>
+     <rect x="78" y="24" width="113" height="103" rx="49" fill="url(#milkTint)"/>
+     <path d="M83 53Q96 27 124 26Q132 68 104 81Q77 88 83 53" fill="currentColor" stroke="none"/>
+     <g id="eye"><ellipse cx="111" cy="67" rx="7" ry="10" fill="#30202c"/><circle cx="113" cy="63" r="3" stroke="none" fill="white"/></g>
+     <use href="#eye" x="46"/>
+     <ellipse cx="134" cy="103" rx="42" ry="26" fill="#ffa9a0"/>
+     <path d="M118 95h3m27 0h3" stroke-width="6"/><path d="M125 110Q134 119 143 110" fill="none"/>
+    </g>
+  </symbol>
+  <g id="sprig">
+   <path d="M0 0Q-21-19-32-41Q-10-34 0-15Q-6-44 5-60Q18-39 8-15Q16-31 34-39Q26-11 0 0" fill="url(#meadow)" stroke="#468c27" stroke-width="2" stroke-linejoin="round"/>
+   <path d="M1-2L5-44" stroke="#478916" stroke-width="2"/>
+  </g>
+  <symbol id="plot" viewBox="0 0 320 170">
+   <ellipse cx="160" cy="155" rx="149" ry="13" fill="#4366214a"/>
+   <rect x="12" y="95" width="296" height="58" rx="14" fill="#ae6236"/>
+   <rect x="8" y="79" width="304" height="49" rx="13" fill="#9dc837" stroke="#619721" stroke-width="5"/>
+   <g id="leaves"><use href="#sprig" x="52" y="94"/><use href="#sprig" x="106" y="94"/><use href="#sprig" x="160" y="94"/><use href="#sprig" x="216" y="94"/><use href="#sprig" x="264" y="94"/></g>
+   <use href="#leaves" y="20" x="9"/>
+  </symbol>
+ </defs>
+</svg>
+<section class="student">
+<header><b><i>3</i>数学探险号　/　牛吃草问题</b><span>学生实验单　　姓名 <span class="line long"></span></span></header>
+<div class="hero">
+<div><h1>5 头牛能吃几天？</h1><p>同一片牧场，8 头牛 4 天吃完，6 头牛 6 天吃完。<br>每次开始时草一样多，每天新长的草也一样多。</p></div>
+<svg viewBox="0 0 302 201"><use href="#calf" width="220" height="200" color="#2f3243"/><use href="#sprig" x="235" y="181"/><use href="#sprig" x="265" y="189"/></svg></div>
+<div class="green"><p>每头牛每天的食量都相同。把 1 头牛 1 天吃的草算作 <b>1 份</b>。我猜能吃 <span class="line"></span> 天。</p></div>
+<h2><span class="num">1</span>放两次牛，记下吃完时的总量</h2>
+<table><tr><th>放牛头数</th><th>每天吃几份</th><th>吃完用几天</th><th>算一算，一共吃几份</th></tr>
+<tr><td>8 头</td><td>　　 份</td><td>4 天</td><td>　　 × 　　 = 　　 份</td></tr>
+<tr><td>6 头</td><td>　　 份</td><td>6 天</td><td>　　 × 　　 = 　　 份</td></tr></table>
+<h2><span class="num">2</span>牛少了，怎么反而吃得更多？</h2>
+<p>第二次比第一次多吃了 <span class="line"></span> 份，多用了 <span class="line"></span> 天。每份草画一个圈，平均分一分。</p>
+<div class="sketch"><div>第 5 天</div><div>第 6 天</div></div>
+<div class="row">我认为多吃的草来自<span class="write"></span></div>
+<h2><span class="num">3</span>分一分，算一算</h2>
+<div class="green">
+<p>每天新长多少草？　　<span class="line"></span> ÷ <span class="line"></span> = <span class="line"></span> 份</p>
+<p>牧场原来有多少草？　8 × 4 − <span class="line"></span> × 4 = <span class="line"></span> 份</p>
+<p>让 <span class="line"></span> 头牛吃当天的新草，剩下 <span class="line"></span> 头牛每天吃掉原来的草 <span class="line"></span> 份。</p>
+<p>5 头牛能吃几天？　　<span class="line"></span> ÷ <span class="line"></span> = <span class="line"></span> 天　　实测 <span class="line"></span> 天</p>
+</div>
+<h2><span class="num">4</span>换个地方再试一次</h2>
+<p id="rules"><b>另一片牧场</b>　9 头牛吃 4 天，7 头牛吃 6 天。每天长 <span class="line"></span> 份，5 头牛能吃 <span class="line"></span> 天。</p>
+<div class="row">我的算式<span class="write"></span></div>
+<div class="warm"><p><b>水池抽水</b>　池里有 18 吨水，每小时流入 2 吨。每台水泵每小时抽 1 吨。<br>要让水池在 6 小时后刚好抽空，需要 <span class="line"></span> 台水泵。<br>这里哪个量相当于每天新长的草？<span class="line" style="width:72mm"></span></p></div>
+<footer><span>自由实验　试着让每天吃的草和新长的一样多，观察剩余草量。</span><b>01 / 02</b></footer>
+</section>
+<section class="teacher">
+<header><b><i>3</i>数学探险号　/　牛吃草问题</b><span>教师提问页　　建议用时 15–20 分钟</span></header>
+<div class="hero">
+<div><h1>多出的草，是哪几天长的？</h1><p>让学生先解释两次总量为什么不同，再用“每天净减少”求时间。</p></div>
+<svg viewBox="0 0 312 201"><use href="#calf" width="220" height="200" color="#b45624"/><use href="#sprig" x="226" y="184"/><use href="#sprig" x="268" y="180"/></svg></div>
+<div class="green"><p><b>先约定模型</b>　原有草量相同，草匀速生长。每头牛每天都吃 1 份草。每次都在草刚好吃完时停止计时。</p></div>
+<div class="item"><h3>① 真实情境<aside>约 2 分钟</aside></h3><p><b>一头牛吃草时，牧场里还发生着什么？</b><br>先点牛，再点草地。请学生用手势分别表示“吃掉”和“长出”。</p></div>
+<div class="item"><h3>② 大胆猜想<aside>约 1 分钟</aside></h3><p><b>少放一头牛，能比 6 天多吃几天？</b><br>保留各自的天数。若有学生猜 7 天，请他说说为什么觉得会多 1 天。</p></div>
+<div class="item"><h3>③ 亲手操作<aside>约 3 分钟</aside></h3><p><b>同一片草地，两次为什么吃出了不同的总量？</b><br>逐天放牧。第一次 8 × 4 = 32 份，第二次 6 × 6 = 36 份。注意区分累计吃掉的草和地里剩下的草。</p></div>
+<div class="item"><h3>④ 发现规律<aside>约 3 分钟</aside></h3><p><b>遮住的 32 份里，有没有新长的草？</b><br>有。两次都算进了原有的草和前 4 天长的草。多出的 4 份只来自第 5、6 天。平均分，(36 − 32) ÷ (6 − 4) = 2 份 / 天。</p></div>
+<div class="item"><h3>⑤ 抽象公式<aside>约 4 分钟</aside></h3><p><b>为什么 24 份草要除以 3？</b><br>原有 32 − 2 × 4 = 24 份。可想成 2 头牛专吃新草，5 头每天净吃掉 3 份原有的草。24 ÷ (5 − 2) = 8 天。验算 5 × 8 = 24 + 2 × 8。</p></div>
+<div class="item"><h3>⑥ 迁移挑战<aside>约 4 分钟</aside></h3><p><b>抽水时，什么相当于新草？为什么这次要加？</b><br>新牧场每天长 (7 × 6 − 9 × 4) ÷ 2 = 3 份，原有 36 − 12 = 24 份，5 头可吃 12 天。水池每小时需净少 3 吨，还要抽走新流入的 2 吨，所以需要 18 ÷ 6 + 2 = 5 台水泵。</p></div>
+<div class="warm"><p><b>用自由实验追问边界</b>　原有 24 份，每天长 2 份。依次放 3 头、2 头、1 头牛。能吃 24 天、草量不变、草量增加，分别对应哪次？只有每天吃掉的量大于新长的量，才会在有限时间内吃完。</p></div>
+<div class="check"><p><b>如果学生用 32 ÷ 5 呢？</b>　请他圈出 32 份里新长的部分。原来的草只占 24 份。换成 5 头牛后，草生长的天数也跟着变了。试着把新草每天分给 2 头牛，再用剩下的 3 头去算。</p></div>
+<footer><span>离堂提问　只知道 8 头牛吃了 4 天，能确定每天新长几份吗？为什么？</span><b>02 / 02</b></footer>
+</section>
+</body></html>
