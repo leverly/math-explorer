@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#d9f4ff">
+<meta name="description" content="数学探险号小学数学互动课堂。开火车过桥，去农场清点鸡兔，亲手验证自己的猜想。">
+<title>数学探险号 · 小学数学互动课</title>
+<style>
+*{box-sizing:border-box}body,h1,h2,p{margin:0}body{font:600 17px/1.6 'PingFang SC','Microsoft YaHei',system-ui,sans-serif;color:#133950;background:linear-gradient(180deg,#b8e9ff 0,#e3f7ff 33%,#f5fbf8 76%,#e2f7e8);min-height:100vh}
+main{max-width:1120px;margin:auto;padding:22px 32px 38px}
+header,.brand,.actions,a.start,footer,nav{display:flex;align-items:center}
+header,.actions,nav{justify-content:space-between}
+.brand{font-weight:900;font-size:22px;gap:10px}
+.brand svg{display:block;width:54px;filter:drop-shadow(0 3px 0 #09596e18)}
+header span{color:#215776;font-size:15px;letter-spacing:.08em}
+h1{text-align:center;font-size:clamp(32px,4.1vw,52px);font-weight:900;line-height:1.35;margin:clamp(16px,3.1vh,40px) 0 16px}
+em{font-style:normal;position:relative;display:inline-block;isolation:isolate}em:after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:4px;height:.2em;background:#ffcd3e;border-radius:50% 35% 12% 20%;transform:rotate(-1deg)}
+.steps{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.65em;font-size:15px;color:#335c71;margin-bottom:clamp(25px,5vh,52px)}.steps i{width:7px;height:7px;border-top:2px solid #66a0b1;border-right:2px solid #66a0b1;transform:rotate(45deg)}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+article{background:#fff;padding:9px;border-radius:32px;box-shadow:0 5px 0 #afced454,0 12px 24px #14507212;--accent:#1268ad;--tint:#e5f4ff}
+article+article{--accent:#08735c;--tint:#e4f7eb}
+a{color:var(--accent);text-decoration:none;outline-offset:4px}
+a:focus-visible{outline:3px solid #243988}
+.cover{display:block;width:100%;aspect-ratio:3.42;overflow:hidden;border-radius:24px 24px 8px 8px;position:relative;background:#cee9ec}
+.cover img{width:100%;height:100%;object-fit:cover;object-position:50% 51.5%;display:block}
+.body{padding:21px 20px 10px}
+.meta{display:flex;gap:10px;align-items:center;color:var(--accent);font-size:14px}
+.meta strong{background:var(--tint);border-radius:9px;padding:3px 10px}
+h2{font-weight:900;font-size:clamp(27px,3vw,36px);margin:8px 0 3px;line-height:1.38}
+p{color:#455e6d;font-size:clamp(15px,1.4vw,18px)}
+.actions{margin-top:25px;gap:12px}
+a.start{padding:11px 21px;gap:12px;background:var(--accent);color:white;font-size:18px;border-radius:16px;box-shadow:inset 0 -3px 0 #10314b33}
+a.start svg{width:19px}
+.actions a:last-child{display:flex;align-items:center;gap:6px;padding:9px 5px;font-size:16px}
+.actions a:last-child svg{width:23px}
+nav{border-top:1px dashed #c6dadd;margin-top:20px;padding:10px 0 0;font-size:15px}
+nav a{padding:5px 0}nav a:hover,.actions a:last-child:hover{text-decoration:underline}
+a.start:hover,.cover:hover{filter:brightness(1.06)}
+footer{justify-content:center;gap:9px;color:#43655d;font-size:14px;margin-top:30px;text-align:center}
+@media(max-width:800px){main{padding:14px 16px 25px;max-width:574px}section{grid-template-columns:1fr;gap:24px}.brand{font-size:18px;gap:5px}.brand svg{width:44px}header span{font-size:12px}.body{padding:14px 11px 6px}h1{margin:22px 0 13px;font-size:clamp(24px,6.9vw,34px)}.steps{gap:.36em;font-size:clamp(10px,2.87vw,15px)}.steps i{height:5px;width:5px}.actions{margin-top:18px}a.start{font-size:16px;padding:10px 16px}nav{margin-top:16px}.actions a:last-child,nav{font-size:14px}article{border-radius:26px}.cover{border-radius:19px 19px 7px 7px}}
+</style>
+</head>
+<body><main>
+<header><div class="brand"><svg viewBox="0 0 66 66" width="61" aria-hidden="true">
+ <g transform="rotate(-7 33 33)" stroke-linecap="round" stroke-linejoin="round">
+ <circle cx="31" cy="34" r="29" fill="#ffcf3a" stroke="#fffbeb" stroke-width="3"/>
+ <g fill="#fff"><circle cx="37" cy="14" r="5"/><circle cx="45" cy="9" r="6"/><circle cx="53" cy="7" r="5"/></g>
+ <path d="M38 14h9l-1 12H39Z" fill="#153551"/><rect x="36" y="13" width="13" height="5" rx="2" fill="#233e5c"/>
+ <rect x="13" y="20" width="21" height="24" rx="3" fill="#ed462b"/><path d="M14 21h19" stroke="#163554" stroke-width="6"/>
+ <rect x="18" y="25" width="11" height="10" rx="2" fill="#93e2fa" stroke="#ffebbb" stroke-width="2"/>
+ <rect x="31" y="25" width="22" height="18" rx="4" fill="#f44e25"/>
+ <path d="M36 26v14m10-14v14" stroke="#ffcd45" stroke-width="3"/>
+ <path d="M50 27v14" stroke="#153551" stroke-width="6"/>
+ <path d="M12 43h40l5 6" fill="none" stroke="#153551" stroke-width="5"/>
+ <g fill="#294258" stroke="#ffecd5" stroke-width="2"><circle cx="22" cy="48" r="8"/><circle cx="42" cy="48" r="8"/></g>
+ <path d="M22 48h20" stroke="#ffb52d" stroke-width="3"/>
+ </g>
+</svg>数学探险号</div><span>小学数学互动课</span></header>
+<h1>今天，想去<em>哪里探险</em>？</h1>
+<div class="steps"><b>真实情境</b><i></i><b>大胆猜想</b><i></i><b>亲手操作</b><i></i><b>发现规律</b><i></i><b>抽象公式</b><i></i><b>迁移挑战</b></div>
+<section aria-label="选择课程">
+<article>
+<a class="cover" href="train-bridge/" aria-label="进入火车过桥"><img src="train-bridge/preview.jpg" alt="火车过桥互动场景"></a>
+<div class="body"><div class="meta"><strong>第 1 站 · 云谷车站</strong>行程问题</div>
+<h2>火车过桥</h2><p>车头到了对岸，就能按下秒表了吗？</p>
+<div class="actions"><a class="start" href="train-bridge/" aria-label="开始上课，火车过桥">开始上课 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15m-7-7 7 7-7 7" stroke="white" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></svg></a>
+<a href="train-bridge/recap.mp4" aria-label="观看火车过桥回顾动画"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 7v10l7-5Z"/></svg>59 秒回顾</a></div>
+<nav aria-label="火车过桥资料"><a href="train-bridge/worksheet.pdf">课堂设计与实验单 ↗</a><a href="train-bridge/offline.html" download="火车过桥.html">下载离线版 ↓</a></nav>
+</div></article>
+<article>
+<a class="cover" href="chicken-rabbit/" aria-label="进入鸡兔同笼"><img src="chicken-rabbit/preview.jpg" alt="鸡兔同笼互动场景"></a>
+<div class="body"><div class="meta"><strong>第 2 站 · 青草农场</strong>假设法</div>
+<h2>鸡兔同笼</h2><p>8 个头、26 只脚，鸡和兔各有几只？</p>
+<div class="actions"><a class="start" href="chicken-rabbit/" aria-label="开始上课，鸡兔同笼">开始上课 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15m-7-7 7 7-7 7" stroke="white" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></svg></a>
+<a href="chicken-rabbit/recap.mp4" aria-label="观看鸡兔同笼回顾动画"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 7v10l7-5Z"/></svg>62 秒回顾</a></div>
+<nav aria-label="鸡兔同笼资料"><a href="chicken-rabbit/worksheet.pdf">实验单与教师提问页 ↗</a><a href="chicken-rabbit/offline.html" download="鸡兔同笼.html">下载离线版 ↓</a></nav>
+</div></article>
+</section>
+<footer>上课前可下载离线版。用浏览器打开 HTML 文件，就能随时练习。</footer>
+</main>
+<script>if(location.protocol==='file:')document.querySelectorAll('[href$="/"]').forEach(a=>a.href+='index.html')</script>
+</body></html>
