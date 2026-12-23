@@ -159,7 +159,7 @@ dialog button{font-size:29px}
  .brand>svg{width:40px}
  #hint{font-size:14px}
 }
-@media(max-height:580px) and (min-width:571px){
+@media(max-height:580px) and (min-width:551px){
  main{min-height:410px;padding-bottom:9px}
  .brand div,.tools #lab span,nav button span,.note span{display:none}
  .tools #lab{padding:0;width:36px}
@@ -213,7 +213,7 @@ dialog button{font-size:29px}
  #sliders input{height:21px}
  .talk{margin-bottom:6px}
 }
-@media(max-height:580px) and (min-width:571px){
+@media(max-height:580px) and (min-width:551px){
  main{min-height:350px}
  #topic>div{gap:5px}
  #facts{margin-left:5px}
@@ -235,3 +235,19 @@ body[data-step="4"] #deck .note{min-height:3.1em;align-content:center}
 .home-link{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;border-radius:18px;text-decoration:none;font-weight:800}
 .home-link:focus-visible{outline:4px solid #0b689f;outline-offset:3px}
 .home-link:hover{filter:brightness(1.05)}
+
+@media(max-height:360px) and (min-width:551px){
+ main{min-height:310px;padding-bottom:6px}
+ header{gap:4px}
+ nav button{font-size:11px;padding:0 4px}
+ .tools #lab{width:34px}
+ #topic h1{font-size:17px}
+ #facts .pill{font-size:11px;padding:3px 6px}
+ #hint{font-size:12px}
+ #deck .note span{display:none}
+ #deck :is(button,.home-link){font-size:12px;padding-inline:7px;min-height:32px}
+ #deck>.group{gap:4px}
+ #deck .controls{gap:6px}
+ body[data-step="2"] label,body[data-step="2"] .controls button:last-child{margin:0}
+ .talk{margin-bottom:4px}
+}

@@ -71,7 +71,7 @@ function ruler(c,parts,offset){
  <path d="M113 96V18" stroke="#744329" stroke-width="7"/><path d="M115 19h87l-12 21 12 20h-87" fill="#ee4933" stroke="#c0372b" stroke-width="2"/>`+label(152,48,c.plant?'花顶':'井口','#fff',23))
  return s
 }
-export function paint(field,c,a,k,parts=false,compare=false){
+export function paint(field,c,a,k,parts=false,compare=false,meeting=false){
  const svg=field.querySelector('#stage'), handle=field.querySelector('#handle')
  const scale=Math.min(field.clientHeight/540,field.clientWidth/680)
  const w=field.clientWidth/scale, h=field.clientHeight/scale
@@ -83,7 +83,7 @@ export function paint(field,c,a,k,parts=false,compare=false){
  const scenery=garden(w,x,c.plant)
  const left=w/2+x
  const lightX=left>354? x-Math.min(402,left*.64):x-132
- const weather=(dark)=>use(dark?'moon':'sun',lightX,left>354?23:20,left>354?.92:.54)
+ const weather=(dark)=>meeting&&left<=354?'':use(dark?'moon':'sun',lightX,left>354?23:20,left>354?.92:.54)
  svg.setAttribute('viewBox',`${-w/2} ${-y} ${w} ${h}`)
  svg.innerHTML=`<g id="base" transform="translate(0 ${offset})">${scenery}</g>
  <g id="dusk" opacity="${night?1:0}"><rect x="-3000" width="6000" y="-2300" height="4600" fill="#15205d" opacity=".48"/>${times(16,i=>use('starburst',(i*517)%w-w/2,-24-i%5*21,.42))}</g>
@@ -93,7 +93,8 @@ export function paint(field,c,a,k,parts=false,compare=false){
  <g id="target"></g><g id="traveler">${use('snail',-28,-3,parts?.61:.87)}
  <path d="M-100 0H42" stroke="#ffde54" stroke-width="5" stroke-linecap="round"/>
  <path d="M32-10L51 0 32 10Z" fill="#ffde54"/></g>
- <g id="sparkles"></g></g>`
+ <g id="sparkles"></g>
+ ${meeting?'<use href="#fox" x="-185" y="8" width="86" height="86"/>':''}</g>`
  const traveler=svg.querySelector('#traveler')
  function place(height,walk=0){
   const level=478-dy*height

@@ -1,7 +1,9 @@
+import {opening, speaker, records as receipts} from '../opening'
+import lines from './voice.json'
 import {homeLink} from '../course-home'
 import {setup} from './scene'
 import {icon} from './icons'
-import {arm,speak,stop,fx,prefs,toggle} from './audio'
+import {speaking,arm,speak,stop,fx,prefs,toggle} from './audio'
 const $=x=>document.querySelector(x),$$=x=>Array.from(document.querySelectorAll(x))
 const topic=$('#topic'),deck=$('#deck'),field=$('#field'),hint=$('#hint'),opt=$('#soundbox')
 const head='<svg class="ico" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 6C4 7 2 11 2 15Q2 24 13 24T24 15Q24 8 17 6M9 7C5 1 11 0 13 5C17 -1 21 2 17 7Q13 6 9 7Z"/><circle cx="8" cy="14" r="1"/><circle cx="18" cy="14" r="1"/><path d="m11 17 2 1 2-1-2-1Z"/></svg>'
@@ -46,6 +48,7 @@ function nav(){
  $('#lab').setAttribute('aria-label',saved?'返回课堂':'自由实验')
 }
 function say(line,k,style=''){
+ speaker(k)
  hint.className=style
  hint.innerHTML=line
  if(k)listen(k)
@@ -78,7 +81,7 @@ try{
 // The flat renderer shares the illustrated animals from the printable activity.
 function drawing(type){
  const svg=(size,g)=>'<svg viewBox="'+size+'" preserveAspectRatio="xMidYMax meet">'+g+'</svg>'
- if(type==='hen'||type==='rabbit')return svg(type==='hen'?'1 3 121 124':'126 0 121 127','<use href="#inkAnimals" width="250" height="128"/>')
+ if(type==='hen'||type==='rabbit')return svg('0 0 125 128',`<g clip-path="url(#oneAnimal)"><use href="#inkAnimals" x="${type==='hen'?0:-125}" width="250" height="128"/></g>`)
  if(type==='barn')return svg('0 0 155 150','<g stroke-linejoin="round"><path fill="#c64730" stroke="#853820" stroke-width="5" d="M13 144V52L77 9L142 52V144Z"/><path d="M5 57L77 7L150 57" fill="none" stroke="#fff4d6" stroke-width="10"/><path d="M38 144V60H117V144ZM38 144L117 60M38 60L117 144" fill="#a13a24" stroke="#ffdba4" stroke-width="6"/><circle cx="77" cy="102" r="27" fill="#006c59" stroke="#ffc928" stroke-width="5"/><text x="77" y="116" font-size="39" fill="#ffffee" text-anchor="middle">?</text></g>')
  const tr=type==='trike',c=tr?'#df6321':'#028977'
  const wheel=(x,y,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff4dc" stroke="#303349" stroke-width="9"/><circle cx="'+x+'" cy="'+y+'" r="6" fill="#ae7724"/>'
@@ -106,6 +109,27 @@ function layout(jump=-1){
  }
  paint(begin)
 }
+const story=opening({
+ lines,icon,speak,speaking,keys:['foxList','keeperCount','foxCheck','foxPuzzle'],
+ frame(i,key,line){
+  openingScene(i,key,line)
+  layout([0,1,4,1][i])
+  if(i===1)fx('oops')
+  story.read()
+ }
+})
+function openingScene(i=-1,key='foxPuzzle',line='头数对了，脚却少了两只。谁能帮我改清单？'){
+ const active=story.active(), end=story.last()
+ const papers=receipts(['清单','4 只鸡＋4 只兔','24 只脚'],['小屋','8 个头','26 只脚'],[1,2,1,0][i])
+ const title=['4 只鸡，4 只兔，<em>对吗</em>？','等等！我数到<em>26 只脚</em>！','清单上只有<em>24 只脚</em>？'][i]||'清单上怎么<em>少了两只脚</em>？'
+ const controls=group(toolbar('listen',story.label(),active?'pale':'primary'),
+  active&&!end?toolbar('cue','下一句','pale'):'',
+  end?next('我来改清单'):toolbar('next','直接猜'+icon('next'),'skipStory'))
+ show(title,papers,i===2?row('recount',animal(8,4).reverse()):intro(),line,active?null:key,
+  group(note(story.progress()+'青草农场 · 核对清单',i===2?'4 × 2 ＋ 4 × 4 ＝ 24（只脚）':'点鸡和兔数脚印，点小屋听题。'),controls),'scene')
+ current=key
+ speaker(key)
+}
 function intro(){
  const tag=(t,n)=>toolbar('model',toy(t)+box(s.seen.includes(t)?pair()+(n===4?pair('green'):'')+' '+n+' 只脚':'<b>'+names[t]+'</b> · 点我数脚',t),'figure',t,'aria-label="数一数'+names[t]+'的脚"')
  return '<div class="cast">'+tag('hen',2)+toolbar('model',toy('barn'),'figure middle','barn','aria-label="听农场里的谜题"')+tag('rabbit',4)+'</div>'
@@ -114,9 +138,9 @@ function heroes(car=false,ans=null,arrow=false){
  const tags=car?['bike','trike']:['hen','rabbit']
  return '<div class="twins">'+tags.map((t,i)=> (i===1&&arrow?box('换成 '+icon('next'),'change'):'')+toolbar('model',toy(t)+box(names[t]+' · '+(ans?ans[i]+(car?' 辆':' 只'):(i?(car?3:4):2)+(car?' 个轮子':' 只脚')),i?'rabbit':'hen'),'figure',t)).join('')+'</div>'
 }
-function row(mode='swap'){
- const n=s.items.length
- return `<div class="grid ${mode} ${n>8?'large':''}" style="--cols:${n};--mob:${n<=4?n:Math.ceil(n/Math.ceil(n/4))};--rows:${Math.ceil(n/4)}">${s.items.map((r,i)=>{
+function row(mode='swap',items=s.items){
+ const n=items.length
+ return `<div class="grid ${mode} ${n>8?'large':''}" style="--cols:${n};--mob:${n<=4?n:Math.ceil(n/Math.ceil(n/4))};--rows:${Math.ceil(n/4)}">${items.map((r,i)=>{
   let t=r?'rabbit':'hen',hidden=['pairs','paired'].includes(mode)
   let marks='<span class="print">'+(hidden?'<span class="mask">遮 2 枚</span>':pair())+(r?pair('green'):'')+'</span>'
   let checked=hidden&&s.picked.includes(i)
@@ -137,7 +161,7 @@ function swapUI(){
  let f=feet(),d=26-f,g=rec.guess
  let good=d===0
  const line=good?(g===null?'数一数，鸡和兔各有几只？':g===5?'猜对了！看看哪 5 只多出了一对脚印。':`你猜有 ${g} 只兔，实际摆出了 5 只兔。`):s.moves.length?(d<0?'脚多了，点一只兔换回鸡试试。':'总数还是 8 只。再换一只会怎样？'):'先假设全是鸡。点小鸡，把它换成兔。'
- show(good?'两条线索都对上了！':'怎样凑齐 <em>26 只脚</em>？',box('8 个头不变<i></i>现在 <b>'+f+'</b> 只脚<i></i>'+gap(),'facts'),row(),line,good?'goal':!s.moves.length?'swap':'',group(tally(),group(toolbar('undo',icon('back')+' 撤回','pale','',s.moves.length?'':'disabled'),toolbar('reset',icon('redo')+' 全是鸡','pale'),good?next('找规律'):toolbar('check','核对脚数','primary'))),'board')
+ show(good?'清单改好啦！<em>3 只鸡，5 只兔</em>':'怎样凑齐 <em>26 只脚</em>？',box('8 个头不变<i></i>现在 <b>'+f+'</b> 只脚<i></i>'+gap(),'facts'),row(),line,good?'foxFixed':!s.moves.length?'swap':'',group(tally(),group(toolbar('undo',icon('back')+' 撤回','pale','',s.moves.length?'':'disabled'),toolbar('reset',icon('redo')+' 全是鸡','pale'),good?next('找规律'):toolbar('check','核对脚数','primary'))),'board')
 }
 function start(i){
  saved=null
@@ -156,7 +180,7 @@ function proof(){
  const reverse=s.reverse
  const eq=reverse?['假设 8 只全是兔','8 × 4 − 26 = 6 只脚','鸡有 6 ÷ (4 − 2) = 3 只','兔有 8 − 3 = 5 只']:['假设 8 只全是鸡','26 − 8 × 2 = 10 只脚','兔有 10 ÷ (4 − 2) = 5 只','鸡有 8 − 5 = 3 只']
  const rule=reverse?'鸡的只数 = (总只数 × 4 − 总脚数) ÷ (4 − 2)':'兔的只数 = (总脚数 − 总只数 × 2) ÷ (4 − 2)'
- show('鸡 <em>3</em> 只，兔 <em>5</em> 只',box('3 + 5 = 8 个头<i></i>3 × 2 + 5 × 4 = 26 只脚','facts'),`<div class="paper solved"><h2>${eq[0]}</h2>${eq.slice(1).map(t=>'<div>'+t+'</div>').join('')}<strong>${rule}</strong></div>`,reverse?'全是兔时，脚多了。每换回 1 只鸡，就少 2 只脚。':'多出的脚数除以每次多出的脚数，就是兔的只数。',reverse?'reverse':'proof',group(toolbar('reverse',icon('redo')+(reverse?' 从全是鸡算':' 从全是兔算'),'pale'),next('迁移挑战')),'calc')
+ show('鸡 <em>3</em> 只，兔 <em>5</em> 只',box('3 + 5 = 8 个头<i></i>3 × 2 + 5 × 4 = 26 只脚','facts'),`<div class="paper solved"><h2>${eq[0]}</h2>${eq.slice(1).map(t=>'<div>'+t+'</div>').join('')}<strong>${rule}</strong></div>`,reverse?'全是兔时，脚多了。每换回 1 只鸡，就少 2 只脚。':'原清单里，把 1 只鸡改成兔，正好补上 2 只脚！',reverse?'reverse':'foxProof',group(toolbar('reverse',icon('redo')+(reverse?' 从全是鸡算':' 从全是兔算'),'pale'),next('迁移挑战')),'calc')
 }
 function exercise(){
  const car=s.level===1,ready=s.p==='passed'
@@ -177,9 +201,9 @@ function lab(){
 function render(){
  switch(s.p){
  case 'scene':
-  show('鸡和兔<em>各有几只</em>？',facts(),intro(),'点点鸡和兔，看看它们各有几只脚。','scene',group(note('青草农场 · 清点任务','小屋里有鸡和兔，一共 8 个头、26 只脚。'),group(toolbar('listen',icon('voice')+' 听题','pale'),next('我来猜猜'))),'scene');break
+  openingScene();break
  case 'guess':
-  show('先猜猜，<em>兔有几只</em>？',facts(),row('guess'),'点动物就能互换，摆出你猜的数量。','guess',group(tally(),group(toolbar('less','−  少一只兔','pale','',!count()?'disabled':''),toolbar('more','＋  多一只兔','pale','',count()===8?'disabled':''),next('记下猜想'))),'board');break
+  show('你会怎样<em>改清单</em>？',facts(),row('guess'),'原清单有 4 只鸡、4 只兔，少了 2 只脚。点动物换一换。','foxGuess',group(tally(),group(toolbar('less','−  少一只兔','pale','',!count()?'disabled':''),toolbar('more','＋  多一只兔','pale','',count()===8?'disabled':''),next('记下猜想'))),'board');break
  case 'swap':swapUI();break
  case 'rule':
   show('换 1 只，脚会<em>多几只</em>？',box('1 只鸡换成 1 只兔<i></i>总只数不变','facts'),heroes(false,null,true),'先去掉鸡的 2 只脚，再添上兔的 4 只脚。','rule',group(note('每换 1 只，多出……'),group(...s.options.map(v=>choice(v,'只脚')))),'exam');break
@@ -281,7 +305,7 @@ function model(t,el){
   field.innerHTML=intro()
   layout(i)
  }
- if(s.seen.length===2&&s.p==='scene')say('鸡有 2 只脚，兔有 4 只脚。现在来猜一猜！','both')
+ if(s.seen.length===2&&s.p==='scene')say('4 只鸡有 8 只脚，4 只兔有 16 只脚。合起来才 24 只！','foxCheck')
  else if(t==='hen')say('一只鸡，留下 2 枚脚印。','chick')
  else say('兔有 2 只前脚、2 只后脚，共 4 只脚。','bunny')
 }
@@ -298,6 +322,10 @@ function click(e){
  const byKey=e.detail===0
  if(!['toggle','sound','close','film'].includes(a))arm()
  if(!['toggle','sound','swap','pair','model','choice','film','less','more'].includes(a))fx('tap')
+ if(story.active()&&!['listen','cue','voice','sound','toggle','full'].includes(a)){
+  story.stop()
+  if(a==='model')render()
+ }
  switch(a){
  case 'jump':start(n);break
  case 'lab':
@@ -306,7 +334,8 @@ function click(e){
   break
  case 'solve':s.solve=!s.solve;render();break
  case 'voice':listen(current,true);break
- case 'listen':listen('scene',true);break
+ case 'listen':story.toggle();break
+ case 'cue':story.step();break
  case 'sound':opt.hidden=!opt.hidden;audioUI();break
  case 'toggle':toggle(v);audioUI();if(v==='voice'&&prefs.voice){arm();listen(current)}if(v==='fx'&&prefs.fx)fx('check');break
  case 'full':if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>say('这个浏览器暂时无法全屏。'));break

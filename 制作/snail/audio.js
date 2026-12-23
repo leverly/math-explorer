@@ -24,6 +24,7 @@ export function speak(name,force=false){
  speech.src=clips[name]
  speech.play().catch(()=>{})
 }
+export const speaking=()=>!speech.paused&&!speech.ended
 export function stop(){bg.pause();speech.pause()}
 export function toggle(k){
  prefs[k]=!prefs[k]

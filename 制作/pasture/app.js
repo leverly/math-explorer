@@ -1,7 +1,9 @@
+import {opening, speaker, records as receipts} from '../opening'
+import lines from './voice.json'
 import {homeLink} from '../course-home'
 import {setup} from './scene'
 import {icon} from './icons'
-import {arm,speak,stop,fx,prefs,toggle} from './audio'
+import {speaking,arm,speak,stop,fx,prefs,toggle} from './audio'
 import {meadow,fraction,steps,quiz} from './model'
 const $=x=>document.querySelector(x),$$=x=>Array.from(document.querySelectorAll(x))
 const deck=$('#deck'),field=$('#field'),hint=$('#hint'),opt=$('#soundbox')
@@ -25,7 +27,7 @@ const options=()=>{
 }
 const input=(i,name,u)=>`<label>${name}<input type="text" inputmode="numeric" autocomplete="off" maxlength="3" id="num${i}" value="${s.inputs[i]||''}" aria-label="${name}（${u}）">${u}</label>`
 function speakLine(k,force=false){current=k;speak(k,force)}
-function say(line,k,style=''){hint.className=style;hint.innerHTML=line;if(k)speakLine(k)}
+function say(line,k,style=''){speaker(k, '牧场主');hint.className=style;hint.innerHTML=line;if(k)speakLine(k)}
 function tryAgain(line,record=true){
  if(record&&s.step>=3&&!saved)rec.trouble.add(s.step)
  fx('oops');say('再试试 · '+line,null,'try');speak('try')
@@ -43,6 +45,7 @@ function show(title,badges,items,tip,key,buttons,read=true){
  field.innerHTML=items
  deck.innerHTML=buttons
  say(tip)
+ speaker(key,'牧场主')
  current=key
  if(read)speak(key)
  layout()
@@ -81,15 +84,40 @@ function cast(){
 function herd(n,cls=''){
  return `<div class="herd ${cls}" style="--n:${n}" role="img" aria-label="${n} 头牛">${times(n,i=>toy(i%3===1?'caramel':'cow',i>=n/2?-.4:.4))}</div>`
 }
-function intro(){
- show('5 头牛<em>能吃几天</em>？',records(),cast(),'点点小牛和草地，看看谁在吃，谁在长。','intro',
- group(note('高山牧场 · 放牛任务','每次开始时草一样多，每天长出的草也一样多。'),group(toolbar('listen',icon('voice')+' 听题','pale'),next('我来猜猜'))))
+const story=opening({
+ lines,icon,speak,speaking,keys:['keeperMove','foxFirst','foxSecond','keeperSame','foxMystery'],
+ frame(i,key,line){
+  intro(i,key,line)
+  layout([1,0,2,1,0][i],i===1||i===2)
+  if(i===2)fx('oops')
+  story.read()
+ }
+})
+function logbook(cows,days){
+ const grass=times(days,d=>'<div>'+times(cows,j=>'<i class="'+(d*cows+j>=32?'bonus':'')+'"></i>')+'</div>')
+ return `<div class="pasture">${herd(cows,'grazing')}
+  <div class="logbook" style="--days:${days};--portions:${days*cows}">
+   <div class="bar-caption"><b>${cows} 头牛 × ${days} 天</b><strong>共吃 ${days*cows} 份</strong></div>
+   <div class="bar" aria-hidden="true">${grass}</div>
+  </div>${box(cows===8?'每小格是 1 份草':'黄色的 4 份从哪里来？')}
+ </div>`
+}
+function intro(i=-1,key='foxMystery',line='草一样多，牛却少了两头。多吃的 4 份草从哪儿来？'){
+ const active=story.active(),end=story.last()
+ const papers=receipts(['第一次','8 头 × 4 天','32 份'],['第二次','6 头 × 6 天','36 份'],i===1?1:i===2?2:0)
+ const title=['5 头牛，<em>哪天转场</em>？','8 头牛，<em>4 天吃完</em>','6 头牛，<em>吃了 36 份</em>！','两次开始时，<em>草一样多</em>'][i]||'牛少了，怎么<em>吃得更多</em>？'
+ const controls=group(toolbar('listen',story.label(),active?'pale':'primary'),
+  active&&!end?toolbar('cue','下一句','pale'):'',
+  end?next('我来定日子'):toolbar('next','直接猜'+icon('next'),'skipStory'))
+ const scene=i===1?logbook(8,4):i===2?logbook(6,6):cast()
+ show(title,papers,scene,line,key,
+  group(note(story.progress()+'高山牧场 · 5 头牛哪天转场？','每头牛每天吃 1 份，草每天长得一样多。'),controls),!active)
 }
 function guess(){
  const days=[6,7,8,10]
- show('你猜能吃<em>多少天</em>？',records(),'<div class="guessing">'+herd(5)+'<div class="suggestions">'+days.map(d=>toolbar('guess',d+' 天','option'+(+s.inputs[0]===d?' chosen':''),d)).join('')+'</div></div>',
- '牛少了，草会多长几天？点一个天数，或者自己填。','guess',
- group(note('这次放 5 头牛','每头牛每天吃 1 份。先猜，再验证。'),group(input(0,'我猜','天'),next('记下猜想'))))
+ show('第几天傍晚<em>该转场</em>？',records(),'<div class="guessing">'+herd(5)+'<div class="suggestions">'+days.map(d=>toolbar('guess',d+' 天','option'+(+s.inputs[0]===d?' chosen':''),d)).join('')+'</div></div>',
+ '6 头牛比 8 头牛多吃了 4 份草。换成 5 头，哪天刚好吃完？','foxDate',
+ group(note('这次放 5 头牛','起初草量相同，每天长得一样多。'),group(input(0,'我猜','天'),next('记下猜想'))))
 }
 function simData(){
  const lab=s.p==='lab',test=s.p==='prove'
@@ -120,13 +148,13 @@ function simField(){
 }
 function simContent(){
  const {lab,test,m,day,done,eaten,added,remaining}=simData()
- const title=lab?'草会<em>吃完吗</em>？':test?'5 头牛，<em>放牧验证</em>':(s.round?'第二次':'第一次')+'，放 <em>'+m.cows+' 头牛</em>'
+ const title=lab?'草会<em>吃完吗</em>？':test?(done?'第 8 天傍晚，<em>转场啦！</em>':'5 头牛，<em>验证转场日期</em>'):(s.round?'第二次':'第一次')+'，放 <em>'+m.cows+' 头牛</em>'
  let badges=lab?facts('每天长 <b>'+m.growth+'</b> 份','每天吃 <b>'+m.cows+'</b> 份',m.loss?'净'+(m.loss>0?'少':'增')+' <b>'+Math.abs(m.loss)+'</b> 份':'收支平衡'):test?facts('原有 <b>24</b> 份','长出 <b>'+added+'</b> 份','吃掉 <b>'+eaten+'</b> 份'):facts(s.round?'上次共吃 <b>32</b> 份':'每头牛每天吃 <b>1</b> 份','这次每天吃 <b>'+m.cows+'</b> 份')
  let tip=lab?(m.loss<0?'每天多长 '+(-m.loss)+' 份，草越吃越多。时间轴展示前 12 天。':m.loss===0?'长得和吃得一样快！原有的草一直不变。':'原有 '+m.stock+' 份 ÷ 每天净少 '+m.loss+' 份 = '+fraction(m.stock,m.loss)+' 天。'):
- test?(done?'24 + 2 × 8 = 40 份，恰好等于 5 × 8 份。':predict()+'。拖动时间轴，看看第几天草刚好吃完。'):
+ test?(done?'24 ＋ 2 × 8 ＝ 40 份。草刚吃完，带 5 头牛去新牧场吧！':predict()+'。拖动时间轴，看看第几天草刚好吃完。'):
  done?(s.round?'牛少了，却多吃了 '+(eaten-32)+' 份。这些草从哪来？':'草吃完了！记下总量，再从同样的起点放 6 头牛。'):
  day?'已经吃了 '+m.cows+' × '+day+' = '+eaten+' 份。注意看草地的变化。':s.round?'回到同样的起点。6 头牛一共能吃到多少草？':'点「过一天」，看草怎样变少。也可以拖动时间轴。'
- const voice=lab?'lab':test?(done?'proof':'prove'):(s.round?'second':'first')+(done?'Done':'')
+ const voice=lab?'lab':test?(done?'foxMove':'prove'):(s.round?'second':'first')+(done?'Done':'')
  const recap=lab?labControls():test?note(done?'正好吃了 8 天':'每天净少 3 份',done?(rec.guess?'你猜 '+rec.guess+' 天，实测 8 天。':'5 × 8 = 40（份）'):'24 + '+added+' − '+eaten+' = '+remaining+'（份）'):note(done?m.cows+' × '+day+' = '+eaten+'（份）':'第 '+(s.round+1)+' 次记录',done?'牧草刚好吃完':'共吃 '+eaten+' 份，等到草吃完再记。')
  const replay=toolbar('rewind',icon('redo')+' 重来','pale')
  const actions=done?group(replay,lab?next('返回课堂','lab'):next(test?'看规律':s.round?'比一比':'记录并换牛')):group(toolbar('auto',icon(timer?'pause':'play')+(timer?' 暂停':' 自动放牧'),'pale'),toolbar('day',(m.end-day<1?'吃到最后':'过一天')+' '+icon('next'),'primary'))
@@ -148,8 +176,10 @@ function sim(read=true,bite=false,keep=''){
    el.previousElementSibling.textContent=tmp.querySelector('#'+keep).previousElementSibling.textContent
    deck.lastElementChild.lastElementChild.innerHTML=tmp.lastElementChild.lastElementChild.innerHTML
   }
+  $('h1').innerHTML=title
   $('#facts').innerHTML=badges
   say(tip)
+  speaker(key,'牧场主')
   current=key
   if(read)speak(key)
  }
@@ -344,12 +374,16 @@ function click(e){
  const {act:a,val:v}=el.dataset,n=Number(v)
  if(!['toggle','sound','close','film'].includes(a))arm()
  if(!['toggle','sound','answer','film','model','day','put','submit'].includes(a))fx('tap')
+ if(story.active()&&!['listen','cue','voice','sound','toggle','full'].includes(a)){
+  story.stop()
+  if(a==='model')render()
+ }
  switch(a){
  case 'jump':begin(n);break
  case 'next':advance();break
  case 'model':
   s.seen[n]=true;field.innerHTML=cast()
-  if(n===1)say('草每天都长。牛吃掉的草里，也有新长的。','grass')
+  if(n===1)say(lines.foxGrowth,'foxGrowth')
   else say(n?'花色不同，食量一样！每头牛每天都吃 1 份。':'把 1 头牛 1 天吃的草算作 1 份。','cow')
   layout(n);fx('pick');break
  case 'guess':$('#num0').value=v;$('#num0').dispatchEvent(new Event('input',{bubbles:true}));break
@@ -385,7 +419,8 @@ function click(e){
  }
  case 'lab':toggleLab();break
  case 'voice':speakLine(current,true);break
- case 'listen':speakLine('intro',true);break
+ case 'listen':story.toggle();break
+ case 'cue':story.step();break
  case 'sound':opt.hidden=!opt.hidden;audioUI();break
  case 'toggle':toggle(v);audioUI();if(v==='voice'&&prefs.voice){arm();speak(current)}if(v==='fx'&&prefs.fx)fx('check');break
  case 'full':if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>say('这个浏览器暂时无法全屏。'));break

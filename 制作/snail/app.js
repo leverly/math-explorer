@@ -1,8 +1,10 @@
+import {opening, speaker} from '../opening'
+import lines from './voice.json'
 import {homeLink} from '../course-home'
 import {well,small,deep,vine,trace} from './model'
 import {paint} from './scene'
 import {icon} from './icons'
-import {arm,prefs,fx,speak,toggle,stop} from './audio'
+import {speaking,arm,prefs,fx,speak,toggle,stop} from './audio'
 const $=sel=>document.querySelector(sel)
 const deck=$('#deck'), board=$('#board'), handle=$('#handle'), field=$('#field')
 const names=['真实情境','大胆猜想','亲手操作','发现规律','列出算式','迁移挑战']
@@ -18,7 +20,15 @@ const choice=(list,key='answer')=>{
  if(!state.order)state.order=shuffle(list)
  return state.order.map(v=>btn(key,v,'option','',v)).join('')
 }
-const start=(step,phase='',k=0,c=well)=>{state={step,phase,k,c};render(true)}
+const story=opening({
+ lines,icon,speak,speaking,keys:['littleAsk','littleDay','foxNight','littleWait'],
+ frame(i){
+  if(i===0)state.k=0
+  if((i===1||i===2)&&state.k===i-1)move()
+  else render(true)
+ }
+})
+const start=(step,phase='',k=0,c=well)=>{story.stop();state={step,phase,k,c};render(true)}
 const enter=step=>{saved=null;start(step,'',[0,0,0,0,9,9,0][step],step===6?small:well)}
 function go(){
  const {step,phase}=state
@@ -52,7 +62,9 @@ function arrangeBoard(){
  const a=trace(c),m=a[k],u=c.plant?'格':'米'
  let content=faces(c,k)
  if(step===1&&!k||step===2)content=card('小蜗牛的一天','<span class="sunicon">☀</span> 白天 ↑ 3 米','<span class="moonicon">☾</span> 晚上 ↓ 2 米')
+ if((step===1&&k===2)||step===2)content=card('小狐狸的约定','第 <strong>7</strong> 天来接','真的合适吗？')
  if(step===3||step===6&&phase==='flower')content=journal(a,k,u)
+ if(step===3&&phase==='proof')content=card('井口见面啦！','<s>第 7 天</s> → 第 <strong>5</strong> 天','爬了 5 次，滑了 4 次')
  if(step===4)content=card(k===9?'第 5 天 · 比一比':'两口井比一比','7 米井　已到井口',!phase?'8 米井　？':k===9?'8 米井　还差 1 米':k===10?'第 5 夜　在 5 米':'8 米井　第 6 天到')
  if(step===5){
   const n=Number(phase)||0
@@ -63,7 +75,7 @@ function arrangeBoard(){
 }
 function draw(){
  const {step,phase,k,c}=state,a=trace(c)
- scene=paint(field,c,a,k,step===5,step===4)
+ scene=paint(field,c,a,k,step===5,step===4,phase==='proof')
  scene.lighting(a[k].light==='夜晚')
  handle.hidden=!deck.querySelector('[data-act="move"]')
  if(!handle.hidden){
@@ -78,6 +90,7 @@ function show(title,hint,clip,info,buttons){
  $('#facts').innerHTML=`<div class="pill"><span>${icon('ruler')} ${c.plant?'花茎':'井深'} ${c.depth} ${u}</span><i></i><span>白天 ↑ ${c.up} ${u}</span><i></i><span>晚上 ↓ ${c.down} ${u}</span></div>`
  $('#hint').textContent=hint
  $('#hint').className=''
+ speaker(clip)
  currentClip=clip
  if(step===0 && deck.querySelector("#sliders") && document.activeElement?.type==="range")deck.querySelector(".controls").innerHTML=buttons
  else deck.innerHTML=`<div class="group">${info}<div class="group controls">${buttons}</div></div>`
@@ -100,15 +113,21 @@ function render(read=false){
  document.body.dataset.step=step
  navigation()
  const where=note(`第 ${m.day} 天 · ${m.light}`,`现在离${c.plant?'地面':'井底'} ${m.h} ${c.plant?'格':'米'}${step===3&&prediction?'　我猜第 '+prediction+' 天':''}`)
- if(step===1)show('小蜗牛<em>第几天</em>能爬出井口？',
-  ['小蜗牛从井底出发。先陪它走一天吧！','白天爬到了 3 米。天黑后会怎样？','滑了 2 米。明早从哪里出发呢？'][k],
-  ['intro','day','night'][k],note('花园小井 · 观察任务',k?'看黄箭头对准了几米。':'从 0 米开始，爬到 7 米就出井。'),
-  (k<2?btn('move',k?'看夜晚':'看白天','pale','play'):btn('reset','再看一次','pale','redo'))+next('我来猜猜'))
- if(step===2)show('你猜，<em>第几天</em>能爬出去？','选一个天数，或者写下自己的猜想。','guess',note('先猜，再验证'),choice(['第 3 天','第 5 天','第 7 天'],'guess')+answer('猜测的天数')+btn('submit','记下来','primary'))
+ if(step===1){
+  const key=story.key()||['littleAsk','littleDay','foxNight'][k]
+  const play=btn('listen',story.label(),story.active()||k?'pale':'primary')
+  const action=k<2?btn('move',k?'看夜晚':'看白天','pale'):story.last()?'':btn('reply','听回答','pale')
+  const turn=k===2?next('我来选日子'):btn('next','直接猜'+icon('next'),'skipStory')
+  show(k===2?'第 7 天来接，<em>会晚吗</em>？':'小狐狸，<em>哪天来接我</em>？',
+   lines[key],key,note(story.progress()+'花园小井 · 井口见',[
+    '从井底出发，爬到 7 米就出井。','天快黑了，明早会从哪里出发？','爬到 3 米，又滑回 1 米。'
+   ][k]),play+action+turn)
+ }
+ if(step===2)show('你会<em>第几天</em>去接它？','我猜第 7 天。你觉得呢？选一天，或自己填。','foxPick',note('约好见面的日子'),choice(['第 3 天','第 5 天','第 7 天'],'guess')+answer('猜测的天数')+btn('submit','记下来','primary'))
  if(step===3){
   if(phase==='net')show('一天一夜，<em>升高几米</em>？','白天爬了 3 米，夜里滑了 2 米。看看黄箭头。','first',note('3 − 2 ＝ ？'),choice(['1 米','2 米','3 米']))
   else if(phase==='stop')show('到了井口，<em>还会滑吗</em>？','先看黄箭头。小蜗牛还在井里吗？','stop',note('第 5 天 · 白天','4 ＋ 3 ＝ 7（米）'),choice(['还要滑 2 米','不用滑了']))
-  else if(phase==='proof')show('第 <em>5</em> 天爬出来了！',prediction===5?'和你猜的一样！能说说最后一天哪里不同吗？':'前 4 晚都滑了，第 5 天一到井口就停。','proof',note(prediction?'我猜第 '+prediction+' 天　实测第 5 天':'爬了 5 次，滑了 4 次'),btn('reset','再走一次','pale','redo')+next('找规律'))
+  else if(phase==='proof')show('第 <em>5</em> 天，井口见！','幸好今天来了！第 7 天才来，小蜗牛就要等我两天了。','foxMeet',note(prediction?'我猜第 '+prediction+' 天　实测第 5 天':'爬了 5 次，滑了 4 次'),btn('reset','再走一次','pale','redo')+next('找规律'))
   else show('带小蜗牛<em>爬出井口</em>吧！',k===8?'现在是 4 米。再爬 3 米会在哪里？':k===2?'一天一夜升高了 1 米。接着走吧！':k%2?'还没到井口。天黑了，往下滑。':'点按钮，或拖动小蜗牛到发光的横线。',k===8?'near':k===2?'net':k===0?'start':'hint',where,controls(a))
  }
  if(step===4){
@@ -138,7 +157,7 @@ function render(read=false){
   const knobs=params.map(([id,t,min,max])=>`<label>${t} ${c[id]} 米<input aria-label="${t}" type="range" min="${min}" max="${max}" value="${c[id]}" id="${id}"></label>`).join('')
   show(m.loop?'每晚都<em>回到井底</em>':m.end?`第 <em>${m.day}</em> 天爬出来了！`:'换个数字，<em>试试看</em>！',m.loop?'白天够不到井口，每晚又回到 0 米。这样爬不出去。':m.end?'到了就停。改一个数字，再试试吧！':'改一改井深、白天爬和晚上滑的米数。','lab','<div id="sliders">'+knobs+'</div>',controls(a,true))
  }
- if(read)speak(currentClip)
+ if(read){if(step===1&&story.active())story.read();else speak(currentClip)}
  if(prevFocus&&document.activeElement===document.body) (deck.querySelector(`[data-act="${prevFocus}"]`)||deck.querySelector('button')||$('nav .now'))?.focus({preventScroll:true})
  if(running&&a[k+1])timer=setTimeout(move,650)
  else running=false
@@ -232,11 +251,15 @@ document.addEventListener('click',e=>{
  if(act==='voice'){speak(currentClip,true);return}
  if(el===handle&&e.detail>0)return
  if(anim&&el.closest('#deck')&&!['auto','reset','undo'].includes(act))return
+ if(story.active()&&act==='move'){story.step();return}
+ if(story.active()&&!['listen','reply'].includes(act))story.stop()
  if(act!=='move')fx('tap')
  if(act!=='auto')running=false
  if(act==='lab'&&!state.step)speak(null)
  const {step,k,c,phase}=state
  switch(act){
+  case 'listen':story.toggle();break
+  case 'reply':story.play(3);break
   case 'nav':enter(+v);break
   case 'next':go();break
   case 'move':move();break
@@ -280,12 +303,12 @@ document.addEventListener('keydown',e=>{
  if(e.target.id==='number'&&e.key==='Enter'&&!anim)submit()
  if(dialog.open||e.target.matches('input,button'))return
  if(e.code==='Space'||e.key==='ArrowUp'||e.key==='ArrowDown'){
-  if(!handle.hidden&&(e.code==='Space'||(e.key==='ArrowUp')===(state.k%2===0))){e.preventDefault();arm();move()}
+  if(!handle.hidden&&(e.code==='Space'||(e.key==='ArrowUp')===(state.k%2===0))){e.preventDefault();arm();story.stop();move()}
  }
 })
 handle.addEventListener('pointerdown',e=>{
  if(anim||dragging)return
- e.preventDefault();arm()
+ e.preventDefault();arm();if(story.active())story.pause()
  handle.setPointerCapture(e.pointerId)
  const {c,k}=state, a=trace(c)
  dragging={y:e.clientY,start:a[k].h,diff:a[k+1].h-a[k].h,f:0,id:e.pointerId}
@@ -300,7 +323,7 @@ handle.addEventListener('pointerup',e=>{
  const d=dragging
  if(d?.id!==e.pointerId)return
  dragging=null
- if(d.f>.55||Math.abs(e.clientY-d.y)<7||!d.diff)move(d.start+d.diff*d.f)
+ if(d.f>.55||Math.abs(e.clientY-d.y)<7||!d.diff){story.stop();move(d.start+d.diff*d.f)}
  else{scene.place(d.start);mistake('拖到发光的横线，或者点下方按钮。',null)}
 })
 handle.addEventListener('pointercancel',()=>{dragging=null;draw()})

@@ -4,7 +4,7 @@ const esbuild = require('esbuild')
 
 const read = file => fs.readFileSync(file, 'utf8')
 const illustrations = read('handout.html').match(/<svg width="0"[\s\S]+?<\/svg>/)[0]
-const template = read('page.html').replace('<main>', () => '<main>'+illustrations).replace('/*LAND*/', () => read('land.svg')).replace('/*CSS*/', () => read('styles.css'))
+const template = read('page.html').replace('<main>', () => '<main>'+illustrations).replace('/*LAND*/', () => read('land.svg')).replace('/*CSS*/', () => read('styles.css') + '\n' + read('../opening.css'))
 const js = esbuild.buildSync({
   entryPoints: ['app.js'], bundle: true, minify: true, write: false,
   legalComments: 'inline', target: 'es2020'

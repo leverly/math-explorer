@@ -68,6 +68,7 @@ async function run(browser,width,height,flat=false,save=true){
  await next();await snapshot();await click('answer',2);await snapshot()
  await click('answer',1);await setRange('time',5);await snapshot()
  await setRange('time',8);assert.match(await p.textContent('#deck'),/7 天，实测 8 天/)
+ assert.match(await p.textContent('h1'),/第 8 天傍晚，转场啦/)
  await next();await snapshot();await click('words');await snapshot('words');assert.match(await p.textContent('.math'),/天数之差/);await click('words');await next();await snapshot()
  const fill=(id,x)=>p.fill('#num'+id,''+x)
  await fill(0,6);await fill(1,12);await click('submit');await p.waitForSelector('#hint.try');await fill(0,3);await click('submit');await snapshot();await next()

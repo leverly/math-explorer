@@ -306,3 +306,9 @@ button:active:not(:disabled):not(.slot):not(.figure){filter:brightness(.96)}
 .home-link:focus-visible{outline:4px solid #0b689f;outline-offset:3px}
 .home-link:hover{filter:brightness(1.05)}
 #deck .group:has(> .home-link){flex-wrap:wrap}
+@media(max-width:750px) and (min-height:551px) and (max-height:710px){
+ .grid.recount .slot{gap:3px}
+ .grid.recount .print{flex-direction:row;min-height:27px;padding:3px 2px;gap:2px;justify-content:center}
+ .grid.recount .print .pair{width:45%}
+ .grid.recount .slot.a .toy{margin-top:0}
+}

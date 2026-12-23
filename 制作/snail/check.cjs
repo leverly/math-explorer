@@ -62,8 +62,12 @@ async function run(b,width,height){
  assert.match(await p.innerText('#deck'),/猜第 7 天/)
  await snap('proof')
  await click('next')
- const mark=()=>p.locator('#traveler').evaluate(el=>el.getScreenCTM().f)
+ // A resize redraw replaces the SVG. Look up and measure the live node together.
+ const mark=()=>p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>{
+  resolve(document.querySelector('#traveler').getScreenCTM().f)
+ })))
  const y0=await mark()
+ assert(y0>0&&y0<height)
  await click('raise');await snap('higher')
  const y1=await mark()
  if(Math.abs(y1-y0)>2)errors.push([width,'shift',y0,y1])
