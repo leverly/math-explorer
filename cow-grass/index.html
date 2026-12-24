@@ -528,6 +528,32 @@ input[type=range]{margin:0;height:clamp(31px,10cqh,48px);flex:1;min-width:0;back
  100%{transform:translate(var(--drift),min(44vh,270px)) rotate(480deg);opacity:0}
 }
 
+#deck [data-prize-record]{
+ display:flex;align-items:center;justify-content:center;gap:clamp(16px,4vw,60px);
+ width:100%;min-height:44px;cursor:pointer;border-radius:12px;touch-action:manipulation
+}
+#deck [data-prize-record]:focus-visible{outline:3px solid #116eae;outline-offset:2px}
+#deck .prize-hint{color:#185b88;font-size:clamp(14px,1.3vw,19px);font-weight:750;white-space:nowrap}
+#deck [data-prize-record]:hover .prize-hint{text-decoration:underline}
+#completion:has(.prize-actions){width:min(92vw,580px)}
+#completion .prize-actions,#completion .prize-actions+footer{
+ display:flex;padding:0;margin:clamp(13px,2.6vh,22px) 5% 0;gap:clamp(9px,1.4vw,16px)
+}
+#completion .prize-actions+footer{margin-top:clamp(12px,2vh,18px)}
+#completion .prize-actions button,#completion .prize-actions+footer a{
+ font-size:clamp(16px,2.7vh,21px);color:#14548a;background:#e3f2ff;box-shadow:0 4px #bad7ee
+}
+#completion .prize-actions button[data-act=lab]{
+ color:#563610;background:linear-gradient(#ffe975,#ffc334);box-shadow:0 4px #ec991f
+}
+#completion.reopened .prize{animation:none}
+@media(max-height:480px){
+ #completion:has(.prize-actions){padding-bottom:15px;width:min(92vw,500px)}
+ #completion:has(.prize-actions) .prize-sky{height:26vh}
+ #completion:has(.prize-actions) :is(button,a){height:44px;font-size:16px;border-radius:14px}
+ #completion:has(.prize-actions) .prize-close{border-radius:50%}
+}
+
 #rotate-phone{display:none}</style>
   <style id="phone-portrait" media="(orientation: portrait) and (max-width: 600px)">
     html,body{overflow:hidden}
