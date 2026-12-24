@@ -232,7 +232,11 @@ button:active:not(:disabled):not(.slot):not(.figure){filter:brightness(.96)}
 .suggestions{gap:1.3vw}
 .suggestions button{min-height:clamp(46px,13cqh,74px);padding:0 clamp(15px,2.6vw,46px);background:#fffef3;border:2px solid white;font-size:clamp(18px,1.9vw,32px);box-shadow:0 5px #74873355;color:var(--ink)}
 .suggestions .chosen,.selected .pill{background:var(--teal);color:white}
-.suggestions .chosen:before{content:"✓"}
+.suggestions .chosen{outline:3px solid #af7412;outline-offset:1px}
+@media(max-height:600px) and (orientation:landscape){
+ #field .suggestions button{min-height:42px}
+ #field .cast .figure .pill{padding-inline:6px}
+}
 .pasture{height:94%;width:94%;flex-direction:column;gap:3cqh}
 .herd.grazing{width:min(95%,calc(46cqh * var(--n)),1280px);height:43%}
 .readings{height:39%;width:min(70vw,185cqh,930px);gap:4.1vw}
