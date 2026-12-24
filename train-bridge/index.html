@@ -578,6 +578,105 @@ video{display:block;width:100%;aspect-ratio:16/9;background:#112d51}
  #deck .movieControls .icon{padding:0;width:34px}
  #deck .witness strong{font-size:13px}
 }
+#noscreen{pointer-events:none}
+#lesson[data-phase=dispute] #facts .inspect{padding:0 6px}
+@media(max-height:540px){
+ #noscreen{display:none}
+ #lesson[data-phase=dispute] #topic{display:flex;align-items:center;justify-content:center;gap:10px}
+ #lesson[data-phase=dispute] #facts{margin:0;gap:5px;padding:3px 8px;font-size:12px}
+ #lesson[data-phase=dispute] h1{font-size:17px}
+ #lesson[data-phase=dispute] #facts svg{display:none}
+ #lesson[data-phase=dispute] .witness .cast{display:none}
+ #lesson[data-phase=dispute] .witness strong{font-size:13px}
+ #lesson[data-phase=dispute] #deck .actions{gap:6px}
+ #lesson[data-phase=dispute] #deck .btn{padding-inline:7px;font-size:13px}
+ #lesson[data-phase=dispute] #deck .btn svg{display:none}
+ #lesson[data-phase=dispute] #facts b{font-size:12px}
+}
+@media(max-width:650px) and (max-height:540px){
+ #lesson[data-phase=dispute] .listen{display:none}
+ #lesson[data-phase=dispute] #topic{gap:5px}
+}
+
+/* Keep the evidence in view. Camera choices belong in the free lab. */
+#cameras:empty,#lesson:has(.thinking) #facts{display:none}
+#lesson #full:not([hidden]){display:flex}
+#lesson[data-phase=dispute] #facts .inspect{min-height:40px;padding:6px 12px;display:flex;align-items:center}
+body.narrating #lesson[data-phase=dispute] :is(#facts,.actions){visibility:hidden}
+body[data-story=playing] nav{opacity:.72}
+#deck .measure .metric:last-child{min-width:105px}
+#deck .measure .text{padding:0 6px}
+@media(max-height:600px) and (orientation:landscape){
+ #lesson #console{bottom:max(7px,env(safe-area-inset-bottom));width:96%}
+ #lesson #deck{padding:4px 9px 7px}
+ #lesson #deck .row{min-height:46px}
+ #lesson #deck :is(.btn,.thinking button,#go){min-height:43px}
+ #lesson #deck .choice{min-width:63px}
+ #lesson #deck .timeEntry input{height:43px}
+ #lesson #deck .measure .mini{min-width:44px;padding:0 8px;font-size:0}
+ #lesson .measure .mini svg{width:22px;height:22px}
+ #lesson .measure .actions,#lesson .trial .response{gap:7px}
+ #lesson #deck .measure .metric{min-width:53px}
+ #lesson #deck .measure .metric:last-child{min-width:74px;padding-left:8px}
+ #lesson #deck .measure .timing{gap:5px}
+ #lesson .measure .strip small{display:none}
+ #lesson .measure .strip input{margin:0}
+ #lesson #above{min-height:0;height:36px;padding:0 1px 4px}
+ #lesson #hint{max-width:82vw;padding:6px 11px;font-size:13px}
+ #lesson #guide .cast,#lesson #fox{bottom:-4px;width:40px;height:40px}
+ #lesson #hint{margin-left:45px}
+ #lesson #topic:not(:has(.watch)){display:flex;align-items:center;justify-content:center;gap:10px;top:52px}
+ #lesson #topic:not(:has(.watch)) #facts{margin:0;padding:4px 10px;gap:7px;font-size:13px}
+ #lesson #facts .fact svg{display:none}
+ #lesson #facts .fact{gap:3px}
+ #lesson .tools{gap:6px}
+ #lesson .tools .glass{min-height:39px;min-width:39px}
+ #lesson .question{gap:6px}
+ #lesson h1{font-size:clamp(17px,2.55vw,22px);letter-spacing:0}
+ #lesson[data-phase=dispute] #topic #facts{padding:0 5px}
+ #lesson[data-phase=dispute] #facts .inspect{padding:0 9px;min-height:36px}
+ #lesson .ticket .actions{gap:9px}
+ #lesson #deck.ticket .btn{font-size:13px;min-height:36px;padding-inline:9px}
+ #lesson #deck.ticket .passInfo{min-width:0}
+ #lesson #deck.ticket .actions{max-width:52%}
+ #lesson #deck.ticket .passInfo b{font-size:15px}
+}
+@media(max-height:600px) and (max-width:740px){
+ #lesson .brand>div{display:none}
+ #lesson #deck .choice{min-width:55px}
+ #lesson #deck .trial .btn.text{padding:0 2px}
+ #lesson .trial .text svg,#lesson .measure .text svg{display:none}
+ #lesson #topic:not(:has(.watch)) #facts{font-size:12px;gap:4px;padding-inline:6px}
+ #lesson #topic #facts b{font-size:13px}
+ #lesson #deck .measure .text{font-size:13px;padding:0 2px}
+ #lesson #deck .ticket .actions{gap:6px}
+ #lesson #deck.ticket .btn svg{display:none}
+ #lesson #steps{position:static;transform:none}
+}
+#lesson[data-phase=ticket] #facts{display:none}
+#lesson[data-phase=match] #hint:before{display:none}
+#lesson[data-phase=match] #hint{max-width:none}
+@media(max-height:600px) and (orientation:landscape){
+ #lesson #deck.ticket .actions{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px}
+ #lesson #deck.ticket .btn{min-height:40px}
+ #lesson[data-phase=ticket] #above{display:none}
+ #lesson #deck.ticket .passInfo{gap:7px}
+ #lesson #deck.ticket .passInfo small{line-height:1.4}
+ #lesson #deck.ticket .pass{min-width:0;flex:1}
+ #lesson #deck.ticket .passInfo b{white-space:nowrap}
+ #lesson #deck .measure .mini svg{flex-shrink:0}
+ #lesson #deck .row .actions{gap:9px}
+}
+/* The hand-off must stay under the pointer when inspecting witnesses. */
+#lesson[data-phase=dispute] #deck button{transform:none;transition:none}
+#lesson:is([data-phase=lab],[data-phase=labEnd]) #facts{display:none}
+@media(max-height:540px) and (orientation:landscape){
+ #film{width:min(92vw,calc((96vh - 56px) * 16 / 9))}
+ #options{top:44px;padding:8px 14px;width:192px}
+ #options strong{display:none}
+ #settings{margin:0}
+ #settings button{min-height:44px;font-size:15px}
+}
 </style>
 <style>#rotate-phone{display:none}</style>
   <style id="phone-portrait" media="(orientation: portrait) and (max-width: 600px)">
