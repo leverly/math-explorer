@@ -398,7 +398,69 @@ button:active:not(:disabled):not(.slot):not(.figure){filter:brightness(.96)}
  body:has(#world) #topic{padding-top:3px}
 }
 </style>
-<style>#rotate-phone{display:none}</style>
+<style>#completion{
+ box-sizing:border-box;position:fixed;inset:0;margin:auto;text-align:center;
+ width:min(92vw,540px);max-width:none;max-height:96vh;max-height:96dvh;
+ border:4px solid white;border-radius:32px;background:#fffef6;color:#163650;
+ padding:0 0 clamp(16px,4vh,32px);box-shadow:0 7px #c5dfd6,0 20px 60px #07334c55;
+ font-family:inherit;overscroll-behavior:contain
+}
+#completion::backdrop{background:rgba(9,38,64,.64)}
+#completion .prize-sky{
+ display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;
+ height:clamp(98px,29vh,220px);padding:0;
+ background:linear-gradient(transparent 48%,#fffef6),
+ repeating-conic-gradient(from -9deg at 50% 62%,#fff5 0 10deg,transparent 10deg 22deg),
+ radial-gradient(ellipse at 50% 64%,#fff7bd 8%,#b8f4ed 58%,#8de0f3)
+}
+#completion .prize{
+ position:absolute;height:88%;width:100%;z-index:1;
+ filter:drop-shadow(0 5px 2px #cc77151d)
+}
+#completion strong{display:block;font-size:clamp(25px,5.4vh,38px);font-weight:900;line-height:1.25}
+#completion p{font-size:clamp(15px,2.8vh,20px);font-weight:700;color:#346077;line-height:1.5;margin:1.1vh 12px 0}
+#completion footer{display:flex;gap:4%;margin:clamp(13px,3.3vh,26px) 7% 0}
+#completion :is(button,a){
+ box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:.4em;
+ flex:1;cursor:pointer;text-decoration:none;white-space:nowrap;touch-action:manipulation;
+ height:clamp(46px,8.6vh,64px);min-height:0;padding:0;border:0;border-radius:17px;
+ line-height:1.2;font-family:inherit;font-size:clamp(17px,3vh,22px);
+ font-weight:800;color:#075c50;background:#d9f7ed;box-shadow:0 4px #94d8c5
+}
+#completion a{background:linear-gradient(#ffe975,#ffc334);color:#563610;box-shadow:0 4px #ec991f}
+#completion .prize-close{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;background:#ffffffeb;color:#30566a;box-shadow:none}
+#completion :is(a,button) svg{width:1.15em;height:1.15em}
+#completion :is(a,button):focus-visible{outline:3px solid #116eae;outline-offset:3px}
+#completion :is(a,button):hover{filter:brightness(1.04)}
+#completion :is(a,button):active{transform:translateY(3px);box-shadow:none}
+@media(max-height:480px){
+ #completion{width:min(90vw,440px);border-radius:23px}
+ #completion .prize-sky{height:34vh}
+ #completion .prize-close{top:5px;right:5px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #completion[open]{animation:prizeEnter .34s ease-out}
+ #completion .prize{animation:prizeBounce .78s .08s both}
+ #completion i{position:absolute;width:7px;height:13px;top:-16px;border-radius:2px;background:#ff795e;animation:prizeFall 1.6s ease-in var(--delay) both}
+ #completion i:nth-child(3n){background:#0ebc96}
+ #completion i:nth-child(3n+1){background:#ffb320}
+ #completion i:nth-child(4n){background:#539ff8;height:8px;border-radius:50%}
+ body:has(#rotate-phone[open]) #completion,body:has(#rotate-phone[open]) #completion *{animation-play-state:paused}
+}
+@keyframes prizeEnter{from{opacity:0;transform:translateY(16px) scale(.93)}}
+@keyframes prizeBounce{
+ 0%{transform:scale(.35) rotate(-16deg);opacity:0}
+ 55%{transform:scale(1.08) rotate(6deg);opacity:1}
+ 78%{transform:scale(.96) rotate(-3deg)}
+ 100%{transform:scale(1) rotate(0)}
+}
+@keyframes prizeFall{
+ 0%{transform:translate(0,0) rotate(0)}
+ 66%{opacity:1}
+ 100%{transform:translate(var(--drift),min(44vh,270px)) rotate(480deg);opacity:0}
+}
+
+#rotate-phone{display:none}</style>
   <style id="phone-portrait" media="(orientation: portrait) and (max-width: 600px)">
     html,body{overflow:hidden}
     main{visibility:hidden}
