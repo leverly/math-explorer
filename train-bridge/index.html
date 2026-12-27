@@ -508,7 +508,7 @@ video{display:block;width:100%;aspect-ratio:16/9;background:#112d51}
 .witness strong,.dialogue strong{font-size:21px;line-height:1.38}
 .witness strong{white-space:nowrap}
 .statements>b{font:900 italic 26px system-ui;color:#d85b19;transform:rotate(8deg)}
-#lesson[data-phase="intro"] #above,#lesson[data-phase="intro"] .listen{display:none}
+#lesson[data-phase="intro"] #above{display:none}
 #lesson[data-phase="intro"] #facts{padding:0;border:0;background:none;box-shadow:none}
 .watch{gap:10px;background:#132f4e;color:#fff;box-shadow:0 4px 0 #19375240;border:2px solid #fff;border-radius:20px;padding:6px 20px;font-size:17px;font-weight:800}
 .watch output{font:800 32px/1.2 ui-monospace,monospace;color:#ffdc56}
@@ -596,7 +596,6 @@ video{display:block;width:100%;aspect-ratio:16/9;background:#112d51}
  #lesson[data-phase=dispute] #facts b{font-size:12px}
 }
 @media(max-width:650px) and (max-height:540px){
- #lesson[data-phase=dispute] .listen{display:none}
  #lesson[data-phase=dispute] #topic{gap:5px}
 }
 
@@ -604,7 +603,7 @@ video{display:block;width:100%;aspect-ratio:16/9;background:#112d51}
 #cameras:empty,#lesson:has(.thinking) #facts{display:none}
 #lesson #full:not([hidden]){display:flex}
 #lesson[data-phase=dispute] #facts .inspect{min-height:40px;padding:6px 12px;display:flex;align-items:center}
-body.narrating #lesson[data-phase=dispute] :is(#facts,.actions){visibility:hidden}
+body.narrating #lesson[data-phase=dispute] .actions{visibility:hidden}
 body[data-story=playing] nav{opacity:.72}
 #deck .measure .metric:last-child{min-width:105px}
 #deck .measure .text{padding:0 6px}
@@ -655,8 +654,12 @@ body[data-story=playing] nav{opacity:.72}
  #lesson #deck.ticket .btn svg{display:none}
  #lesson #steps{position:static;transform:none}
 }
+#lesson:is([data-phase=inside],[data-phase=insideHint],[data-phase=tunnel]) #deck .row{justify-content:center}
 #lesson[data-phase=ticket] #facts{display:none}
-#lesson[data-phase=match] #hint:before{display:none}
+/* A result or an instruction is not the character's dialogue. */
+#lesson .spokenOnly:not(:has(.voiceText)) .cast{display:none}
+#lesson .spokenOnly:not(:has(.voiceText)) #hint:before{display:none}
+#lesson .spokenOnly:not(:has(.voiceText)) #fox{display:block}
 #lesson[data-phase=match] #hint{max-width:none}
 @media(max-height:600px) and (orientation:landscape){
  #lesson #deck.ticket .actions{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px}
